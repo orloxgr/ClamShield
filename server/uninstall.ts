@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { appStateDbPath, legacySettingsPath } from './core/paths';
 import { defaultSettings } from '../modules/settings/server/schema';
 import { syncDefenderCompatibilityExclusions } from './platform/defender';
+import { syncDefenderServices } from './platform/defenderServices';
 
 const uninstallSettingsKeys = ['defenderCompatibilityExclusionsEnabled', 'yaraDir', 'yaraRulesDir', 'yaraCacheDir', 'yaraCustomRulesDir', 'quarantineDir'];
 
@@ -11,6 +12,7 @@ export async function cleanupDefenderForUninstall(options: {
     databasePath?: string;
     legacyPath?: string;
     syncExclusions?: typeof syncDefenderCompatibilityExclusions;
+    restoreServices?: typeof syncDefenderServices;
 } = {}) {
     const settings = { ...defaultSettings };
     const databasePath = options.databasePath || appStateDbPath;
@@ -36,6 +38,8 @@ export async function cleanupDefenderForUninstall(options: {
         const legacy = JSON.parse(fs.readFileSync(legacyPath, 'utf8'));
         for (const key of uninstallSettingsKeys) if (Object.hasOwn(legacy, key)) apply(key, legacy[key]);
     }
+    const services = await (options.restoreServices || syncDefenderServices)({});
+    if (!services.Success && !services.Unsupported) throw new Error('Could not restore Defender services. Retry uninstall with administrator rights.');
     if (!settings.defenderCompatibilityExclusionsEnabled) return { Success: true, skipped: true };
     const result = await (options.syncExclusions || syncDefenderCompatibilityExclusions)({ ...settings, defenderCompatibilityExclusionsEnabled: false });
     if (result?.Success !== true) throw new Error(result?.Message || result?.Error || 'Windows blocked removal of ClamShield Defender exclusions.');

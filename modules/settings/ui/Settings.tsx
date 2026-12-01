@@ -1,4 +1,6 @@
 import LanguageSettings from "./LanguageSettings";
+import DefenderServices from './DefenderServices';
+import { defenderServiceKeys } from '../../../shared/defenderServices';
 import { t, localizeText, useLanguage } from "../../../src/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Bug, Save, Folder, Shield, Sliders, ShieldAlert, Heart, RefreshCw, ChevronDown, Cloud, KeyRound, Trash2 } from "lucide-react";
@@ -131,6 +133,12 @@ export default function SettingsPage() {
             const endpoint = action === "pause" ? "/api/stop-defender" : "/api/restore-defender";
             const res = await fetch(endpoint, { method: "POST" });
             const data = await res.json();
+            if (data.settings) {
+                const patch = Object.fromEntries(['autoDisableDefender', ...defenderServiceKeys].map(key => [key, data.settings[key]]));
+                setSettings((current: any) => ({ ...current, ...patch }));
+                baselineSettingsRef.current = { ...baselineSettingsRef.current, ...patch };
+                for (const key of Object.keys(patch)) delete pendingAutosavePatchRef.current[key];
+            }
             setNotice(defenderResultNotice(data, action === "pause"
                 ? "Microsoft Defender real-time protection is paused."
                 : "Microsoft Defender preferences were restored."));
@@ -422,10 +430,14 @@ export default function SettingsPage() {
               </div>
               <input type="checkbox" checked={settings.autoDisableDefender === true} disabled={tamperProtectionOn} onChange={e => updateSettings({ ...settings, autoDisableDefender: e.target.checked })} className="w-5 h-5 rounded border-slate-600 text-indigo-500 focus:ring-indigo-500 focus:ring-offset-slate-900 bg-slate-800 disabled:cursor-not-allowed"/>
             </div>
-            {localizeText(settings.autoDisableDefender === true && (<div className="flex items-center justify-between">
+            {localizeText((settings.autoDisableDefender === true || defenderServiceKeys.some(key => settings[key] === true)) && (<div className="flex items-center justify-between">
                 <label className="text-sm font-medium text-slate-400 block w-1/3">{t("settings.re_apply_every_minutes")}</label>
                 <input type="number" min={1} max={1440} value={settings.defenderEnforceIntervalMinutes || 5} onChange={e => updateNumberSetting("defenderEnforceIntervalMinutes", e.target.value, 5, 1, 1440)} className="w-2/3 bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-indigo-500"/>
               </div>))}
+            <DefenderServices settings={settings} services={defenderStatus?.Services || []} onRefresh={refreshDefenderStatus} onSaved={patch => {
+                setSettings((current: any) => ({ ...current, ...patch }));
+                baselineSettingsRef.current = { ...baselineSettingsRef.current, ...patch };
+            }}/>
             <div className="flex items-center justify-between py-2 border-t border-slate-800 pt-4">
               <div>
                 <span className="text-slate-200 font-medium block">{t("settings.exclude_clamshield_yara_and_quarantine_from_defender")}</span>

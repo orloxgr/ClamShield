@@ -3,7 +3,7 @@
   "description": "ClamShield - Windows GUI for ClamAV",
   "author": "Byron Iniotakis",
   "private": true,
-  "version": "1.4.6",
+  "version": "1.4.8",
   "type": "module",
   "main": "electron-main.cjs",
   "scripts": {
@@ -22,6 +22,7 @@
     "test:updates": "node --import tsx --test server/freshclamTimeout.test.ts",
     "test:startup": "node --import tsx --test server/startup.test.ts server/desktopDiagnostics.test.ts",
     "test:desktop-navigation": "node scripts/test-desktop-navigation.cjs",
+    "test:defender-services-ui": "node scripts/test-defender-services-ui.cjs",
     "test:alerts": "node --import tsx --test server/pendingThreats.test.ts && node scripts/test-desktop-alerts.cjs",
     "test:release-security": "node --import tsx --test server/releaseSecurity.test.ts",
     "test:virustotal-ui": "node scripts/test-virustotal-queue-ui.cjs",
@@ -138,49 +139,49 @@
     ]
   },
   "dependencies": {
-    "axios": "^1.21.0",
+    "axios": "^1.21.1",
     "chokidar": "^6.0.0",
     "clsx": "^2.1.1",
     "express": "^5.3.0",
-    "lucide-react": "^1.64.0",
+    "lucide-react": "^1.75.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.5.1",
+    "react-router": "^8.5.2",
     "tailwind-merge": "^3.7.0",
-    "tar": "^7.5.22",
+    "tar": "^7.5.23",
     "unzipper": "^0.12.5"
   },
   "devDependencies": {
-    "@babel/parser": "^8.0.8",
-    "@tailwindcss/vite": "^4.3.3",
+    "@babel/parser": "^8.1.2",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/unzipper": "^0.10.11",
-    "@vitejs/plugin-react": "^6.1.2",
-    "electron": "^45.1.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.3.4",
     "electron-builder": "^26.18.1",
     "esbuild": "^0.28.2",
-    "tailwindcss": "^4.3.3",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.8"
   },
   "engines": {
-    "node": ">=26.13.0"
+    "node": ">=26.13.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
     "electron-winstaller@5.4.4": true
   },
   "overrides": {
-    "@electron/asar": "4.3.1",
+    "@electron/asar": "4.3.2",
     "@electron/get": "5.1.0",
     "@electron/universal": "3.0.6",
     "electron-winstaller": "5.4.4",
     "ejs": "7.0.2",
-    "glob": "14.0.3",
-    "minimatch": "11.0.4"
+    "glob": "14.0.6",
+    "minimatch": "11.0.9"
   }
 }

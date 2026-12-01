@@ -26,6 +26,7 @@ const ts = require('./test-source.cjs');
 const { buildSync } = require('esbuild');
 app.setPath('userData', path.join(process.env.CLAMSHIELD_DESKTOP_TEST_DIR, 'profile'));
 app.setPath('sessionData', path.join(process.env.CLAMSHIELD_DESKTOP_TEST_DIR, 'session'));
+app.on('window-all-closed', () => {});
 const source = fs.readFileSync(path.join(root, 'electron-main.cjs'), 'utf8');
 const tree = ts.createSourceFile('electron-main.cjs', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
 const functions = ['trustedMainSender', 'markWindowUiReady', 'verifyWindowStartup', 'attachWindowLogging'].map(name => {
@@ -59,6 +60,26 @@ app.whenReady().then(async () => {
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const port = server.address().port, origin = `http://127.0.0.1:${port}`;
+    const createWindowNode = tree.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === 'createWindow');
+    assert.ok(createWindowNode);
+    let paintedEvents = 0, backendContinuations = 0;
+    ipcMain.handle('clamshield-language', () => require('../public/localization-runtime.cjs').englishPack);
+    class UnpaintedWindow extends BrowserWindow {
+      constructor(options) {
+        super({ ...options, show: false, paintWhenInitiallyHidden: false });
+        this.on('ready-to-show', () => paintedEvents++);
+      }
+    }
+    const hiddenStartup = new Function('BrowserWindow', 'path', '__dirname', 'getPublicAssetPath', 'attachWindowLogging', 'englishText', 'shell', 'waitForWindowBackend',
+      `let mainWindow; const isQuiting=true; ${createWindowNode.getText(tree)}\nreturn {createWindow,getWindow:()=>mainWindow};`)(
+      UnpaintedWindow, path, root, file => path.join(root, 'public', file), () => {}, text => text, { openExternal: async () => {} },
+      (_window, actualPort) => { assert.equal(actualPort, port); backendContinuations++; });
+    await Promise.race([hiddenStartup.createWindow(port, true), delay(7000).then(() => { throw new Error('Hidden startup held backend initialization waiting for a paint'); })]);
+    assert.equal(paintedEvents, 0, 'fixture must reproduce a window that never paints');
+    assert.equal(backendContinuations, 1, 'backend startup must continue without a painted window');
+    assert.equal(await hiddenStartup.getWindow().webContents.executeJavaScript('document.readyState'), 'complete');
+    hiddenStartup.getWindow().destroy();
+    console.log('PASS: an unpainted hidden startup window cannot hold backend initialization.');
     const failures = [], logs = [];
     win = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true, nodeIntegration: false, preload: path.join(root, 'public/desktop-preload.cjs') } });
     // Native Electron objects must remain in their original JavaScript realm.

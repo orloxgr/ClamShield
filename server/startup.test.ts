@@ -106,22 +106,27 @@ test("startup polling times out stalled requests and stops when the window close
     assert.equal(closing.timers.length, 0);
 });
 
-test("the main window uses a dark background and paints its bundled local page before switching to the backend", async () => {
+test("the startup shell paints before backend handoff but missing paint cannot stall protection", async () => {
     for (const hidden of [false, true]) {
+      for (const completion of ["paint", "deadline", "closed"]) {
         let resolveFile!: () => void;
         const fileLoaded = new Promise<void>(resolve => { resolveFile = resolve; });
         const events: string[] = [];
+        const deadlines: Array<{ callback: () => void; ms: number }> = [];
         class Window extends EventEmitter {
             options: any;
+            destroyed = false;
             webContents = Object.assign(new EventEmitter(), { setWindowOpenHandler: () => {} });
             constructor(options: any) { super(); this.options = options; }
             loadFile(file: string) { events.push(file); return fileLoaded; }
-            isDestroyed() { return false; }
+            isDestroyed() { return this.destroyed; }
         }
         const context = vm.createContext({ englishText, t, localizeText, getDesktopLanguage: () => {},
             BrowserWindow: Window, path, __dirname: "/app", mainWindow: null,
             attachWindowLogging: () => {}, getPublicAssetPath: (file: string) => `/app/public/${file}`,
-            waitForWindowBackend: () => events.push("backend-probe"), console
+            waitForWindowBackend: () => events.push("backend-probe"), console,
+            setTimeout: (callback: () => void, ms: number) => { const timer = { callback, ms }; deadlines.push(timer); return timer; },
+            clearTimeout: (timer: { callback: () => void; ms: number }) => { const index = deadlines.indexOf(timer); if (index >= 0) deadlines.splice(index, 1); }
         });
         vm.runInContext(`${functionSource("createWindow")}\nglobalThis.create = createWindow;`, context);
         const starting = context.create(1234, hidden);
@@ -129,12 +134,21 @@ test("the main window uses a dark background and paints its bundled local page b
         assert.equal(context.mainWindow.options.show, !hidden);
         resolveFile(); await flush();
         assert.deepEqual(events, ["/app/public/startup.html"], "do not replace the shell before it is painted");
-        context.mainWindow.emit("ready-to-show"); await starting;
-        assert.deepEqual(events, ["/app/public/startup.html", "backend-probe"]);
+        assert.equal(deadlines.length, 1);
+        assert.ok(deadlines[0].ms > 0 && deadlines[0].ms <= 1500, "painting must have a short finite deadline");
+        const window = context.mainWindow;
+        if (completion === "paint") window.emit("ready-to-show");
+        else if (completion === "deadline") deadlines[0].callback();
+        else { window.destroyed = true; window.emit("closed"); }
+        await starting;
+        assert.deepEqual(events, completion === "closed" ? ["/app/public/startup.html"] : ["/app/public/startup.html", "backend-probe"]);
+        assert.equal(deadlines.length, 0);
+        assert.equal(window.listenerCount("ready-to-show"), 0);
+      }
     }
 });
 
-test("the actual ready handler waits for the startup paint before loading backend code and preserves minimized launch", async () => {
+test("the actual ready handler waits for startup handoff before loading backend code and preserves minimized launch", async () => {
     let handler = "";
     const visit = (node: any) => {
         if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.expression.getText(tree) === "app" &&

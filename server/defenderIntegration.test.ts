@@ -48,7 +48,7 @@ test('unsupported platform never invokes PowerShell', async () => {
 test('exclusion cleanup fails when Windows cannot verify the resulting preferences', { skip: process.platform !== 'win32' }, () => {
     const f = fixture([]);
     const script = `function Get-MpPreference { throw 'Preferences unavailable' }\n${f.defender.defenderCompatibilityExclusionsScript(['C:\\ClamShield-QA\\quarantine'], false)}`;
-    const output = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', windowsHide: true });
+    const output = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(script, 'utf16le').toString('base64')], { encoding: 'utf8', windowsHide: true, stdio: 'pipe' });
     const result = JSON.parse(output.split('CLAMSHIELD_JSON_START')[1].split('CLAMSHIELD_JSON_END')[0]);
     assert.equal(result.Success, false);
     assert.equal(result.NeedsManualAction, true);

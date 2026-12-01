@@ -1,10 +1,10 @@
 # Dependency maintenance
 
-Use Node.js 26.13.0 or newer and `npm ci`. The lockfile fixes the complete
+Use Node.js 26.13.1 or newer and `npm ci`. The lockfile fixes the complete
 dependency tree; direct dependencies track stable current releases. Electron
-45.1.0 includes its own Node runtime (24.22.1), separate from the developer's
-Node installation. ClamAV 1.5.4 and YARA 4.6.0 were already current during the
-2026-10-29 update.
+45.3.4 includes its own Node runtime (24.22.3), separate from the developer's
+Node installation. ClamAV and YARA are downloaded separately from their official
+latest releases; their versions are not pinned by the ClamShield installer.
 
 The application uses Express 5, Vite 8, React 19 and React Router 8. Router
 imports use `react-router` directly. The old `react-router-dom` compatibility
@@ -22,7 +22,7 @@ the same major version as its latest standalone release.
 
 The Windows build selects NSIS 3.12 and Windows Kits 10.0.26100.0 explicitly
 through electron-builder's current toolset bundles. The installer wrapper also
-uses the verified 7-Zip 26.05 executable. Custom NSIS page functions are emitted
+uses the verified 7-Zip 26.06 executable. Custom NSIS page functions are emitted
 after plugin directory registration so the unified bundle can resolve
 nsDialogs consistently. The packaging wrapper bundles are labelled beta by
 electron-builder; the compiler and signing tools themselves are stable versions.

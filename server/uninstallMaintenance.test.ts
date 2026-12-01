@@ -3,7 +3,17 @@ import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateFixture } from './testModule';
-import { cleanupDefenderForUninstall } from './uninstall';
+import { cleanupDefenderForUninstall as cleanup } from './uninstall';
+const cleanupDefenderForUninstall = (options: Parameters<typeof cleanup>[0]) => cleanup({ restoreServices: async () => ({ Success: true, Services: [] }), ...options });
+
+test('uninstall preserves restoration data when Defender service restoration is blocked', async t => {
+    const f = stateFixture(t);
+    await assert.rejects(cleanupDefenderForUninstall({ databasePath: f.databasePath,
+        restoreServices: async () => ({ Success: false, Services: [] }),
+        syncExclusions: async () => { assert.fail('Service restoration must complete first'); }
+    }), /Could not restore Defender services/);
+    assert.equal(fs.existsSync(f.databasePath), true);
+});
 
 test('uninstall removes configured Defender exclusions without changing saved settings', async t => {
     const f = stateFixture(t), calls: any[] = [];

@@ -1640,8 +1640,17 @@ function createWindow(port, startHidden = false) {
     });
     const window = mainWindow;
     const painted = new Promise(resolve => {
-        window.once('ready-to-show', resolve);
-        window.once('closed', resolve);
+        // Hidden/occluded Windows sessions may never paint the startup page.
+        // Give it a chance to paint without holding protection startup forever.
+        const finish = () => {
+            clearTimeout(deadline);
+            window.removeListener('ready-to-show', finish);
+            window.removeListener('closed', finish);
+            resolve();
+        };
+        const deadline = setTimeout(finish, 1000);
+        window.once('ready-to-show', finish);
+        window.once('closed', finish);
     });
     attachWindowLogging(mainWindow, englishText("desktop.electron_main.main_window"));
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {

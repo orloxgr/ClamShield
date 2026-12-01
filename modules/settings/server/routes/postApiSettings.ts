@@ -12,12 +12,27 @@ import { saveSettingsPatchRows } from "../storage";
 import { normalizeScheduledScanSettings, normalizeSettingsPatch } from "../validation";
 import { getConfiguredSaneSecurityDatabaseNames, getSaneSecurityDatabaseNames, removeSaneSecurityDatabaseFiles } from "../../../../addons/sanesecurity/server/status";
 import { runtimeState } from "../../../../server/core/runtimeState";
+import { defenderServiceKeys, serializeDefenderChange, syncDefenderServices } from '../../../../server/platform/defenderServices';
 export function registerPostApiSettings(app: any, context: Pick<ApplicationContext, "settings" | "virusTotalScanQueue" | "scheduleVirusTotalScan" | "startShield" | "scheduleDefenderEnforcement" | "scheduleNextUpdate" | "scheduleNextYaraUpdate" | "scheduleNextAppUpdateCheck" | "scheduleVirusTotalRefinement" | "scheduleShieldVirusTotalCheck">) {
     app.post("/api/settings", async (req, res) => {
         let configuring = false;
         try {
             const normalizedRequest = normalizeSettingsPatch(req.body, context.settings);
             const requestedSettings = normalizedRequest.patch;
+            if (Object.keys(requestedSettings).some(key => defenderServiceKeys.includes(key as any))) {
+                // Service changes use their own transaction; never combine them with engine restarts.
+                if (normalizedRequest.unknownKeys.length || normalizedRequest.rejectedKeys.length ||
+                    Object.keys(requestedSettings).some(key => !defenderServiceKeys.includes(key as any)))
+                    return res.status(400).json({ success: false, error: 'Save Defender service choices separately from other settings.' });
+                const next = { ...context.settings, ...requestedSettings };
+                await saveConfig(next, { keys: Object.keys(requestedSettings) });
+                context.settings = next;
+                let defenderServices;
+                try { defenderServices = await serializeDefenderChange(() => syncDefenderServices(context.settings)); }
+                catch (error: any) { defenderServices = { Success: false, Error: error.message, Services: [] }; }
+                await context.scheduleDefenderEnforcement(false);
+                return res.json({ success: true, settings: next, defenderServices });
+            }
             if (Object.keys(requestedSettings).length === 1 && "virusTotalShieldPopupMinDetections" in requestedSettings) {
                 const nextSettings = { ...context.settings, ...requestedSettings };
                 saveSettingsPatchRows(nextSettings, ["virusTotalShieldPopupMinDetections"]);
@@ -115,7 +130,7 @@ export function registerPostApiSettings(app: any, context: Pick<ApplicationConte
                 await context.startShield(context.settings);
                 await manageClamd(context.settings);
                 await manageStartup(context.settings);
-                await context.scheduleDefenderEnforcement(false);
+                await context.scheduleDefenderEnforcement('autoDisableDefender' in requestedSettings || 'defenderEnforceIntervalMinutes' in requestedSettings);
                 context.scheduleNextUpdate();
                 context.scheduleNextYaraUpdate();
                 context.scheduleNextAppUpdateCheck();

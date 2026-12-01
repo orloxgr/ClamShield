@@ -8230,9 +8230,9 @@
       "maxChars": 26
     },
     "updates.apps_amp_engines": {
-      "StringInEng": "Apps &amp; Engines",
-      "translation": "Apps &amp; Engines",
-      "maxChars": 18
+      "StringInEng": "Apps & Engines",
+      "translation": "Apps & Engines",
+      "maxChars": 14
     },
     "updates.automatic_clamav_updates": {
       "StringInEng": "Automatic ClamAV updates",
@@ -8565,9 +8565,9 @@
       "maxChars": 9
     },
     "updates.signatures_amp_rules": {
-      "StringInEng": "Signatures &amp; Rules",
-      "translation": "Signatures &amp; Rules",
-      "maxChars": 22
+      "StringInEng": "Signatures & Rules",
+      "translation": "Signatures & Rules",
+      "maxChars": 18
     },
     "updates.signed_third_party_source": {
       "StringInEng": "Signed third-party source",
@@ -12200,6 +12200,76 @@
       "StringInEng": "Show VirusTotal-only popups when at least this many engines report malicious or suspicious. Lower counts go to Results when the action is Ask. Automatic quarantine is unchanged; ClamAV and YARA popups are unaffected.",
       "translation": "Show VirusTotal-only popups when at least this many engines report malicious or suspicious. Lower counts go to Results when the action is Ask. Automatic quarantine is unchanged; ClamAV and YARA popups are unaffected.",
       "maxChars": 216
+    },
+    "settings.defender_services": {
+      "StringInEng": "Defender services",
+      "translation": "Defender services",
+      "maxChars": 17
+    },
+    "settings.defender_network_service": {
+      "StringInEng": "Network inspection service",
+      "translation": "Network inspection service",
+      "maxChars": 26
+    },
+    "settings.defender_antivirus_service": {
+      "StringInEng": "Antivirus service",
+      "translation": "Antivirus service",
+      "maxChars": 17
+    },
+    "settings.defender_core_service": {
+      "StringInEng": "Core service",
+      "translation": "Core service",
+      "maxChars": 12
+    },
+    "settings.defender_service_keep_stopped": {
+      "StringInEng": "Keep stopped",
+      "translation": "Keep stopped",
+      "maxChars": 12
+    },
+    "settings.defender_services_help": {
+      "StringInEng": "Selected services are stopped and set to Disabled at startup and at the configured interval. Turning a choice off restores its saved configuration. Windows may block protected services; the actual state and error are shown below.",
+      "translation": "Selected services are stopped and set to Disabled at startup and at the configured interval. Turning a choice off restores its saved configuration. Windows may block protected services; the actual state and error are shown below.",
+      "maxChars": 229
+    },
+    "settings.defender_services_retry": {
+      "StringInEng": "Apply / retry",
+      "translation": "Apply / retry",
+      "maxChars": 13
+    },
+    "settings.defender_services_applying": {
+      "StringInEng": "Applying...",
+      "translation": "Applying...",
+      "maxChars": 11
+    },
+    "settings.defender_services_incomplete": {
+      "StringInEng": "Choices saved, but some service changes failed. Review the errors below. Automatic retries continue at the configured interval.",
+      "translation": "Choices saved, but some service changes failed. Review the errors below. Automatic retries continue at the configured interval.",
+      "maxChars": 127
+    },
+    "settings.defender_service_off": {
+      "StringInEng": "Stopped; startup disabled",
+      "translation": "Stopped; startup disabled",
+      "maxChars": 25
+    },
+    "settings.defender_service_running": {
+      "StringInEng": "Running",
+      "translation": "Running",
+      "maxChars": 7
+    },
+    "settings.defender_service_stopped": {
+      "StringInEng": "Stopped; may restart",
+      "translation": "Stopped; may restart",
+      "maxChars": 20
+    },
+    "settings.defender_service_unavailable": {
+      "StringInEng": "Status unavailable",
+      "translation": "Status unavailable",
+      "maxChars": 18
+    },
+    "settings.defender_service_restore_pending": {
+      "StringInEng": "Restoration pending. Review the error and retry, or use Restore Defender.",
+      "translation": "Restoration pending. Review the error and retry, or use Restore Defender.",
+      "maxChars": 73
     }
   }
 }

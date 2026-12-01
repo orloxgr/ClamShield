@@ -8294,9 +8294,9 @@
       "maxChars": 26
     },
     "updates.apps_amp_engines": {
-      "StringInEng": "Apps &amp; Engines",
+      "StringInEng": "Apps & Engines",
       "translation": "অ্যাপস এবং ইঞ্জিন",
-      "maxChars": 18
+      "maxChars": 14
     },
     "updates.automatic_clamav_updates": {
       "StringInEng": "Automatic ClamAV updates",
@@ -8629,9 +8629,9 @@
       "maxChars": 9
     },
     "updates.signatures_amp_rules": {
-      "StringInEng": "Signatures &amp; Rules",
+      "StringInEng": "Signatures & Rules",
       "translation": "স্বাক্ষর ও নিয়ম",
-      "maxChars": 22
+      "maxChars": 18
     },
     "updates.signed_third_party_source": {
       "StringInEng": "Signed third-party source",
@@ -12214,6 +12214,76 @@
       "StringInEng": "Show VirusTotal-only popups when at least this many engines report malicious or suspicious. Lower counts go to Results when the action is Ask. Automatic quarantine is unchanged; ClamAV and YARA popups are unaffected.",
       "translation": "",
       "maxChars": 216
+    },
+    "settings.defender_services": {
+      "StringInEng": "Defender services",
+      "translation": "",
+      "maxChars": 17
+    },
+    "settings.defender_network_service": {
+      "StringInEng": "Network inspection service",
+      "translation": "",
+      "maxChars": 26
+    },
+    "settings.defender_antivirus_service": {
+      "StringInEng": "Antivirus service",
+      "translation": "",
+      "maxChars": 17
+    },
+    "settings.defender_core_service": {
+      "StringInEng": "Core service",
+      "translation": "",
+      "maxChars": 12
+    },
+    "settings.defender_service_keep_stopped": {
+      "StringInEng": "Keep stopped",
+      "translation": "",
+      "maxChars": 12
+    },
+    "settings.defender_services_help": {
+      "StringInEng": "Selected services are stopped and set to Disabled at startup and at the configured interval. Turning a choice off restores its saved configuration. Windows may block protected services; the actual state and error are shown below.",
+      "translation": "",
+      "maxChars": 229
+    },
+    "settings.defender_services_retry": {
+      "StringInEng": "Apply / retry",
+      "translation": "",
+      "maxChars": 13
+    },
+    "settings.defender_services_applying": {
+      "StringInEng": "Applying...",
+      "translation": "",
+      "maxChars": 11
+    },
+    "settings.defender_services_incomplete": {
+      "StringInEng": "Choices saved, but some service changes failed. Review the errors below. Automatic retries continue at the configured interval.",
+      "translation": "",
+      "maxChars": 127
+    },
+    "settings.defender_service_off": {
+      "StringInEng": "Stopped; startup disabled",
+      "translation": "",
+      "maxChars": 25
+    },
+    "settings.defender_service_running": {
+      "StringInEng": "Running",
+      "translation": "",
+      "maxChars": 7
+    },
+    "settings.defender_service_stopped": {
+      "StringInEng": "Stopped; may restart",
+      "translation": "",
+      "maxChars": 20
+    },
+    "settings.defender_service_unavailable": {
+      "StringInEng": "Status unavailable",
+      "translation": "",
+      "maxChars": 18
+    },
+    "settings.defender_service_restore_pending": {
+      "StringInEng": "Restoration pending. Review the error and retry, or use Restore Defender.",
+      "translation": "",
+      "maxChars": 73
     }
   }
 }

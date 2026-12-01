@@ -8294,9 +8294,9 @@
       "maxChars": 26
     },
     "updates.apps_amp_engines": {
-      "StringInEng": "Apps &amp; Engines",
+      "StringInEng": "Apps & Engines",
       "translation": "Εφαρμογές και μηχανές",
-      "maxChars": 18
+      "maxChars": 14
     },
     "updates.automatic_clamav_updates": {
       "StringInEng": "Automatic ClamAV updates",
@@ -8629,9 +8629,9 @@
       "maxChars": 9
     },
     "updates.signatures_amp_rules": {
-      "StringInEng": "Signatures &amp; Rules",
+      "StringInEng": "Signatures & Rules",
       "translation": "Υπογραφές & Κανόνες",
-      "maxChars": 22
+      "maxChars": 18
     },
     "updates.signed_third_party_source": {
       "StringInEng": "Signed third-party source",
@@ -12264,6 +12264,76 @@
       "StringInEng": "Show VirusTotal-only popups when at least this many engines report malicious or suspicious. Lower counts go to Results when the action is Ask. Automatic quarantine is unchanged; ClamAV and YARA popups are unaffected.",
       "translation": "Εμφάνιση popup μόνο από VirusTotal όταν τουλάχιστον τόσα engines αναφέρουν κακόβουλο ή ύποπτο αρχείο. Κάτω από το όριο, η επιλογή «Ρώτησέ με» στέλνει το εύρημα στα Results. Η αυτόματη καραντίνα παραμένει ενεργή· τα popup ClamAV και YARA δεν επηρεάζονται.",
       "maxChars": 216
+    },
+    "settings.defender_services": {
+      "StringInEng": "Defender services",
+      "translation": "Υπηρεσίες Defender",
+      "maxChars": 17
+    },
+    "settings.defender_network_service": {
+      "StringInEng": "Network inspection service",
+      "translation": "Υπηρεσία ελέγχου δικτύου",
+      "maxChars": 26
+    },
+    "settings.defender_antivirus_service": {
+      "StringInEng": "Antivirus service",
+      "translation": "Υπηρεσία antivirus",
+      "maxChars": 17
+    },
+    "settings.defender_core_service": {
+      "StringInEng": "Core service",
+      "translation": "Κεντρική υπηρεσία",
+      "maxChars": 12
+    },
+    "settings.defender_service_keep_stopped": {
+      "StringInEng": "Keep stopped",
+      "translation": "Διατήρηση ανενεργής",
+      "maxChars": 12
+    },
+    "settings.defender_services_help": {
+      "StringInEng": "Selected services are stopped and set to Disabled at startup and at the configured interval. Turning a choice off restores its saved configuration. Windows may block protected services; the actual state and error are shown below.",
+      "translation": "Οι επιλεγμένες υπηρεσίες διακόπτονται και τίθενται σε Disabled κατά την εκκίνηση και στο ορισμένο διάστημα. Η αφαίρεση επιλογής επαναφέρει την αποθηκευμένη ρύθμιση. Τα Windows μπορεί να εμποδίσουν αλλαγές σε προστατευμένες υπηρεσίες· παρακάτω φαίνονται η πραγματική κατάσταση και το σφάλμα.",
+      "maxChars": 229
+    },
+    "settings.defender_services_retry": {
+      "StringInEng": "Apply / retry",
+      "translation": "Εφαρμογή / επανάληψη",
+      "maxChars": 13
+    },
+    "settings.defender_services_applying": {
+      "StringInEng": "Applying...",
+      "translation": "Εφαρμογή...",
+      "maxChars": 11
+    },
+    "settings.defender_services_incomplete": {
+      "StringInEng": "Choices saved, but some service changes failed. Review the errors below. Automatic retries continue at the configured interval.",
+      "translation": "Οι επιλογές αποθηκεύτηκαν, αλλά κάποιες αλλαγές απέτυχαν. Δείτε τα σφάλματα παρακάτω. Οι αυτόματες επαναλήψεις συνεχίζονται στο ορισμένο διάστημα.",
+      "maxChars": 127
+    },
+    "settings.defender_service_off": {
+      "StringInEng": "Stopped; startup disabled",
+      "translation": "Ανενεργή· εκκίνηση Disabled",
+      "maxChars": 25
+    },
+    "settings.defender_service_running": {
+      "StringInEng": "Running",
+      "translation": "Εκτελείται",
+      "maxChars": 7
+    },
+    "settings.defender_service_stopped": {
+      "StringInEng": "Stopped; may restart",
+      "translation": "Ανενεργή· μπορεί να επανεκκινηθεί",
+      "maxChars": 20
+    },
+    "settings.defender_service_unavailable": {
+      "StringInEng": "Status unavailable",
+      "translation": "Μη διαθέσιμη κατάσταση",
+      "maxChars": 18
+    },
+    "settings.defender_service_restore_pending": {
+      "StringInEng": "Restoration pending. Review the error and retry, or use Restore Defender.",
+      "translation": "Εκκρεμεί επαναφορά. Δείτε το σφάλμα και επαναλάβετε ή πατήστε Restore Defender.",
+      "maxChars": 73
     }
   }
 }

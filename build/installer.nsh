@@ -110,12 +110,12 @@
   DeleteRegKey HKCU "Software\Classes\*\shell\ClamShield"
   DeleteRegKey HKCU "Software\Classes\Directory\shell\ClamShield"
   ${ifNot} ${isUpdated}
-    DetailPrint "Removing ClamShield Defender compatibility exclusions..."
+    DetailPrint "Restoring Defender services and removing ClamShield compatibility exclusions..."
     nsExec::ExecToLog `"$INSTDIR\ClamShield.exe" --cleanup-defender-on-uninstall`
     Pop $0
     ${if} $0 != "0"
       ${ifNot} ${Silent}
-        MessageBox MB_OK|MB_ICONSTOP "ClamShield could not remove its Defender compatibility exclusions. Open ClamShield Settings, turn off 'Exclude ClamShield YARA and quarantine from Defender', and try uninstalling again. Windows Security or your device policy may require manual action."
+        MessageBox MB_OK|MB_ICONSTOP "ClamShield could not restore Defender services or remove its compatibility exclusions. Open ClamShield Settings, use 'Restore Defender', turn off 'Exclude ClamShield YARA and quarantine from Defender', and try uninstalling again. Review any service errors shown there."
       ${endif}
       SetErrorLevel 2
       Abort
