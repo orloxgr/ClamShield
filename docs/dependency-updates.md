@@ -2,7 +2,7 @@
 
 Use Node.js 26.13.1 or newer and `npm ci`. The lockfile fixes the complete
 dependency tree; direct dependencies track stable current releases. Electron
-45.3.4 includes its own Node runtime (24.22.3), separate from the developer's
+45.5.0 includes its own Node runtime (24.22.3), separate from the developer's
 Node installation. ClamAV and YARA are downloaded separately from their official
 latest releases; their versions are not pinned by the ClamShield installer.
 
