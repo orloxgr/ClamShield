@@ -160,7 +160,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/unzipper": "^0.10.11",
     "@vitejs/plugin-react": "^6.3.0",
-    "electron": "^45.3.4",
+    "electron": "^45.5.0",
     "electron-builder": "^26.18.1",
     "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
