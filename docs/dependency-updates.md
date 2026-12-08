@@ -1,8 +1,8 @@
 # Dependency maintenance
 
-Use Node.js 26.13.1 or newer and `npm ci`. The lockfile fixes the complete
+Use Node.js 26.14.0 or newer and `npm ci`. The lockfile fixes the complete
 dependency tree; direct dependencies track stable current releases. Electron
-45.5.0 includes its own Node runtime (24.22.3), separate from the developer's
+45.6.1 includes its own Node runtime (24.23.0), separate from the developer's
 Node installation. ClamAV and YARA are downloaded separately from their official
 latest releases; their versions are not pinned by the ClamShield installer.
 
@@ -15,8 +15,9 @@ JavaScript API. Production checks are not replaced with fixture-only builds.
 
 The ASAR, Electron downloader, universal packager and Squirrel installer helper
 overrides select reviewed current versions where electron-builder still pins
-older releases. Validate packaging after changing these overrides. Other
-transitive versions follow their owning packages' API compatibility ranges;
+older releases. The tar override also applies the patched archive reader to
+node-gyp and electron-builder. Validate packaging after changing these overrides.
+Other transitive versions follow their owning packages' API compatibility ranges;
 the latest version of a parent package does not imply every nested package has
 the same major version as its latest standalone release.
 
@@ -51,3 +52,7 @@ installed ClamShield executable.
 
 An npm audit reports published npm advisories; native version/hash checks are
 additional controls, not proof that all native libraries are vulnerability-free.
+
+Installer preparation clears only the selected version's generated output. It
+does not stop installed ClamShield processes. Close a manually launched
+win-unpacked build before rebuilding that same version.

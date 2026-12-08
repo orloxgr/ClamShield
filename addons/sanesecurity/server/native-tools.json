@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-01",
+  "reviewedAt": "2026-12-08",
   "packages": [
     {
       "name": "gcc-libs",
@@ -59,10 +59,10 @@
     },
     {
       "name": "libopenssl",
-      "version": "4.1.0-1",
+      "version": "4.1.1-2",
       "source": "https://packages.msys2.org/packages/libopenssl",
-      "url": "https://repo.msys2.org/msys/x86_64/libopenssl-4.1.0-1-x86_64.pkg.tar.zst",
-      "sha256": "71f093de4a002913f39783b79d18da33b63ce8baf825434218cc1d8bd40304fb",
+      "url": "https://repo.msys2.org/msys/x86_64/libopenssl-4.1.1-2-x86_64.pkg.tar.zst",
+      "sha256": "e232866ef266293ad0ec35e8281a783a91edba95427395454b21405d5615b361",
       "family": "msys",
       "dependencies": []
     },
@@ -146,10 +146,10 @@
     },
     {
       "name": "mingw-w64-ucrt-x86_64-libwinpthread",
-      "version": "14.0.0.r757.g7dceb7d77-1",
+      "version": "14.0.0.r777.g38da246f8-2",
       "source": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-libwinpthread",
-      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r757.g7dceb7d77-1-any.pkg.tar.zst",
-      "sha256": "98b2130ef54b1ea4bddabd28e8764ae46f2f60b34997152c21ef88711bc191f4",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst",
+      "sha256": "521ff237e112e56378d0a29457e88dabdccc1d8d1718d26cd813ab22e25ea875",
       "family": "archive",
       "dependencies": []
     },
@@ -173,10 +173,10 @@
     },
     {
       "name": "popt",
-      "version": "1.19-1",
+      "version": "1.19-2",
       "source": "https://packages.msys2.org/packages/popt",
-      "url": "https://repo.msys2.org/msys/x86_64/popt-1.19-1-x86_64.pkg.tar.zst",
-      "sha256": "b402bd1d03815c5e28b7ab415d8e20f487eff2460ae0271a99674eeb0d77194f",
+      "url": "https://repo.msys2.org/msys/x86_64/popt-1.19-2-x86_64.pkg.tar.zst",
+      "sha256": "ef164a2f0220c009e0cca30c1ab88c585e013db3e4b7752ed82ea7321f86ec72",
       "family": "msys",
       "dependencies": [
         "libiconv",

@@ -313,7 +313,7 @@ C:\ProgramData\ClamShield\shield_scan_cache.sqlite
 
 Requirements:
 
-- Node.js 26.13.1 or newer for development (Electron supplies its own Node runtime in the installed application)
+- Node.js 26.14.0 or newer for development (Electron supplies its own Node runtime in the installed application)
 - npm
 - Windows for the packaged `.exe` build
 

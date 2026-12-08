@@ -147,5 +147,14 @@ app.whenReady().then(async () => {
     await until(() => js(`document.body.textContent.includes('Fixture settings write failed') && document.getElementById('vt-shield-popup-threshold').value==='7'`), 'failed preference save stays visible and rolls back');
     assert.deepEqual(await js('window.fixtureErrors'), []); assert.deepEqual(errors, []);
     console.log('Provider settings UI passed: delayed settings for both providers, no premature saves, draft preservation on failed/successful refresh, shared entry points, descriptions, preserved choices, all defaults, empty selection, Greek layout, visible footer, VT slider bounds/default, saved preference and visible save failure with rollback.');
-  } finally { if (win && !win.isDestroyed()) win.destroy(); if (server) await new Promise(resolve => server.close(resolve)); app.quit(); }
+  } finally {
+    if (win && !win.isDestroyed()) win.destroy();
+    if (server) await new Promise(resolve => {
+      server.close(resolve);
+      // Renderer requests may still be in flight when its window is destroyed.
+      // These sockets belong only to this fixture server.
+      server.closeAllConnections();
+    });
+    app.quit();
+  }
 }).catch(error => { console.error(error); app.exit(1); });
