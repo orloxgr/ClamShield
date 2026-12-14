@@ -7815,6 +7815,21 @@
       "translation": "Gunakan aturan YARA lokal selama pemindaian manual, terjadwal, dan Shield.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "Tidak ada teks untuk ditempel.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "Tidak dapat membaca papan klip. Gunakan Ctrl+V di kolom kunci API.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "Tempel kunci dari papan klip",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "Kunci VirusTotal API",

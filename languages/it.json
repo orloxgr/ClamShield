@@ -7815,6 +7815,21 @@
       "translation": "Utilizza le regole locali YARA durante le scansioni manuali, pianificate e Shield.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "Non c’è testo da incollare.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "Impossibile leggere gli appunti. Usa Ctrl+V nel campo della chiave API.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "Incolla chiave dagli appunti",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "Tasto VirusTotal API",

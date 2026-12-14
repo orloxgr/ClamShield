@@ -7815,6 +7815,21 @@
       "translation": "Χρήση τοπικών κανόνων YARA σε χειροκίνητες, προγραμματισμένες σαρώσεις και στην Ασπίδα.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "Δεν υπάρχει κείμενο για επικόλληση.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "Αδυναμία ανάγνωσης του προχείρου. Πατήστε Ctrl+V στο πεδίο του API key.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "Επικόλληση κλειδιού",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API κλειδί",

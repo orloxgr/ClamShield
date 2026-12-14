@@ -7815,6 +7815,21 @@
       "translation": "Используйте локальные правила YARA во время ручного, запланированного сканирования и сканирования Shield.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "В буфере обмена нет текста.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "Не удалось прочитать буфер обмена. Нажмите Ctrl+V в поле ключа API.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "Вставить ключ из буфера",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API клавиша",

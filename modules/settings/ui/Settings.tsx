@@ -3,7 +3,7 @@ import DefenderServices from './DefenderServices';
 import { defenderServiceKeys } from '../../../shared/defenderServices';
 import { t, localizeText, useLanguage } from "../../../src/lib/i18n";
 import { useEffect, useRef, useState } from "react";
-import { Bug, Save, Folder, Shield, Sliders, ShieldAlert, Heart, RefreshCw, ChevronDown, Cloud, KeyRound, Trash2 } from "lucide-react";
+import { Bug, Save, Folder, Shield, Sliders, ShieldAlert, Heart, RefreshCw, ChevronDown, Cloud, KeyRound, Trash2, ClipboardPaste } from "lucide-react";
 type ActionNotice = {
     kind: "success" | "warning" | "error" | "info";
     text: string;
@@ -29,6 +29,7 @@ export default function SettingsPage() {
     const [defenderActionPending, setDefenderActionPending] = useState<"pause" | "restore" | "refresh" | null>(null);
     const [contextMenuPending, setContextMenuPending] = useState(false);
     const [virusTotalApiKey, setVirusTotalApiKey] = useState("");
+    const virusTotalApiKeyRef = useRef<HTMLInputElement | null>(null);
     const [virusTotalCloudStatus, setVirusTotalCloudStatus] = useState<any>(null);
     const [virusTotalPending, setVirusTotalPending] = useState<"save" | "disconnect" | null>(null);
     const [openSection, setOpenSection] = useState<SettingsSection | null>("system");
@@ -274,6 +275,24 @@ export default function SettingsPage() {
         setSaving(false);
         if (!options.silent)
             setTimeout(() => setNotice(null), 3000);
+    };
+    const pasteVirusTotalApiKey = async () => {
+        try {
+            const desktop = (window as any).clamshieldDesktop;
+            const text = await (desktop?.readClipboardText
+                ? desktop.readClipboardText()
+                : navigator.clipboard.readText());
+            if (!text.trim()) {
+                setNotice({ kind: "error", text: t("settings.clipboard_has_no_text") });
+                return;
+            }
+            setVirusTotalApiKey(text.trim());
+            setNotice(null);
+            virusTotalApiKeyRef.current?.focus();
+        }
+        catch {
+            setNotice({ kind: "error", text: t("settings.clipboard_paste_failed") });
+        }
     };
     const saveVirusTotalCloud = async () => {
         setVirusTotalPending("save");
@@ -588,15 +607,19 @@ export default function SettingsPage() {
                 <input type="number" min={1} max={32} value={settings.virusTotalResultsUploadMaxSizeMb || 20} disabled={settings.virusTotalCloudEnabled !== true || settings.virusTotalResultsUploadUnknownEnabled !== true} onChange={e => updateNumberSetting("virusTotalResultsUploadMaxSizeMb", e.target.value, 20, 1, 32)} className="w-28 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-300 focus:outline-none focus:border-sky-500 disabled:cursor-not-allowed"/>
               </div>
             </div>
-            <div className="grid md:grid-cols-[1fr_auto_auto] gap-3 items-end">
+            <div className="space-y-3">
               <label className="block">
                 <span className="text-xs font-medium text-slate-400">{t("settings.virustotal_api_key")}</span>
-                <input type="password" value={virusTotalApiKey} onChange={e => setVirusTotalApiKey(e.target.value)} placeholder={virusTotalCloudStatus?.configured ? t("settings.leave_blank_to_keep_the_saved_key") : t("settings.paste_your_virustotal_api_key")} className="mt-2 w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-sky-500"/>
+                <input ref={virusTotalApiKeyRef} type="password" value={virusTotalApiKey} onChange={e => setVirusTotalApiKey(e.target.value)} placeholder={virusTotalCloudStatus?.configured ? t("settings.leave_blank_to_keep_the_saved_key") : t("settings.paste_your_virustotal_api_key")} className="mt-2 w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2 text-sm text-slate-300 focus:outline-none focus:border-sky-500"/>
               </label>
-              <button type="button" onClick={saveVirusTotalCloud} disabled={virusTotalPending !== null || (!virusTotalCloudStatus?.configured && !virusTotalApiKey.trim())} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-sky-700 hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors">
-                {localizeText(virusTotalPending === "save" ? <RefreshCw className="w-4 h-4 animate-spin"/> : <KeyRound className="w-4 h-4"/>)}{t("shield.save")}</button>
-              <button type="button" onClick={disconnectVirusTotalCloud} disabled={virusTotalPending !== null || !virusTotalCloudStatus?.configured} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 hover:bg-rose-950/60 disabled:opacity-50 disabled:cursor-not-allowed text-slate-300 hover:text-rose-300 rounded-lg text-sm font-medium transition-colors">
-                <Trash2 className="w-4 h-4"/>{t("settings.remove")}</button>
+              <div className="flex flex-wrap gap-3">
+                <button type="button" onClick={pasteVirusTotalApiKey} disabled={virusTotalPending !== null} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed text-slate-300 rounded-lg text-sm font-medium transition-colors">
+                  <ClipboardPaste className="w-4 h-4"/>{t("settings.paste_key_from_clipboard")}</button>
+                <button type="button" onClick={saveVirusTotalCloud} disabled={virusTotalPending !== null || (!virusTotalCloudStatus?.configured && !virusTotalApiKey.trim())} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-sky-700 hover:bg-sky-600 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors">
+                  {localizeText(virusTotalPending === "save" ? <RefreshCw className="w-4 h-4 animate-spin"/> : <KeyRound className="w-4 h-4"/>)}{t("shield.save")}</button>
+                <button type="button" onClick={disconnectVirusTotalCloud} disabled={virusTotalPending !== null || !virusTotalCloudStatus?.configured} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-800 hover:bg-rose-950/60 disabled:opacity-50 disabled:cursor-not-allowed text-slate-300 hover:text-rose-300 rounded-lg text-sm font-medium transition-colors">
+                  <Trash2 className="w-4 h-4"/>{t("settings.remove")}</button>
+              </div>
             </div>
           </div>))}
         </section>

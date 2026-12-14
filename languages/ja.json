@@ -7815,6 +7815,21 @@
       "translation": "手動、スケジュール、およびシールド スキャン中にローカル YARA ルールを使用します。",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "貼り付けるテキストがありません。",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "クリップボードを読み取れませんでした。API キー欄で Ctrl+V を押してください。",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "クリップボードからキーを貼り付け",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API キー",

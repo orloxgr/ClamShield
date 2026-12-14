@@ -7815,6 +7815,21 @@
       "translation": "Use regras YARA locais durante verificações manuais, agendadas e de proteção.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "Não há texto para colar.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "Não foi possível ler a área de transferência. Use Ctrl+V no campo da chave API.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "Colar chave da área de transferência",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "Chave VirusTotal API",

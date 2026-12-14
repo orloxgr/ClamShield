@@ -7815,6 +7815,21 @@
       "translation": "ম্যানুয়াল, নির্ধারিত এবং শিল্ড স্ক্যান করার সময় স্থানীয় YARA নিয়মগুলি ব্যবহার করুন৷",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "পেস্ট করার মতো কোনো লেখা নেই।",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "ক্লিপবোর্ড পড়া যায়নি। API কী ঘরে Ctrl+V ব্যবহার করুন।",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "ক্লিপবোর্ড থেকে কী পেস্ট",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API কী",

@@ -331,6 +331,30 @@ test("desktop diagnostics IPC rejects other frames and unsafe external protocols
   assert.deepEqual(opened, ["https://example.invalid/report"]);
 });
 
+test("clipboard reads require the local Settings main frame and reject other origins and windows", async () => {
+  let url = "http://127.0.0.1:1234/settings", reads = 0;
+  const frame = {}, sender = { mainFrame: frame, getURL: () => url };
+  const win = { isDestroyed: () => false, webContents: sender };
+  const context = vm.createContext({ englishText, URL, require, mainWindow: win, currentApiPort: 1234,
+    windowDiagnostics: new WeakMap(), getPublicAssetPath: () => "/app/public/startup.html",
+    clipboard: { readText: async () => { reads++; return "clipboard fixture"; } }
+  });
+  vm.runInContext(functionSource("trustedMainSender") + "\n" + functionSource("readSettingsClipboard"), context);
+  const event = { sender, senderFrame: frame };
+  assert.equal(await context.readSettingsClipboard(event), "clipboard fixture");
+  assert.equal(reads, 1);
+  await assert.rejects(context.readSettingsClipboard({ sender, senderFrame: {} }), /Untrusted/);
+  await assert.rejects(context.readSettingsClipboard({ sender: { ...sender }, senderFrame: frame }), /Untrusted/);
+  for (const address of ["http://127.0.0.1:1234/results", "http://127.0.0.1:5678/settings", "https://example.invalid/settings", "data:text/html,test"]) {
+    url = address;
+    await assert.rejects(context.readSettingsClipboard(event));
+  }
+  assert.equal(reads, 1, "rejected requests must not access the clipboard");
+  url = "http://127.0.0.1:1234/settings#cloud";
+  context.clipboard.readText = async () => { throw new Error("Clipboard unavailable"); };
+  await assert.rejects(context.readSettingsClipboard(event), /Clipboard unavailable/);
+});
+
 test("copy diagnostics waits for the asynchronous Electron clipboard and reports write failures", async () => {
   const handlers: Record<string, any> = {};
   const frame = {}, sender = { mainFrame: frame, getURL: () => "http://127.0.0.1:1234/" };

@@ -218,6 +218,14 @@ ipcMain.handle('clamshield-open-external', async (event, value) => {
         throw new Error(englishText("desktop.electron_main.unsupported_report_address"));
     await shell.openExternal(value);
 });
+async function readSettingsClipboard(event) {
+    trustedMainSender(event);
+    const url = new URL(event.sender.getURL());
+    if (url.origin !== `http://127.0.0.1:${currentApiPort}` || url.pathname !== '/settings')
+        throw new Error('Clipboard access is only available in local Settings.');
+    return await clipboard.readText();
+}
+ipcMain.handle('clamshield-read-settings-clipboard', readSettingsClipboard);
 ipcMain.handle('clamshield-ui-error', (event, payload = {}) => {
     const win = trustedMainSender(event);
     showWindowFailure(win, { stage: payload.stage, code: payload.code, message: payload.message, details: payload.details, url: win.webContents.getURL() });
@@ -1653,6 +1661,21 @@ function createWindow(port, startHidden = false) {
         window.once('closed', finish);
     });
     attachWindowLogging(mainWindow, englishText("desktop.electron_main.main_window"));
+    mainWindow.webContents.on('context-menu', (_event, params) => {
+        if (!params.isEditable)
+            return;
+        const flags = params.editFlags;
+        Menu.buildFromTemplate([
+            { role: 'undo', enabled: flags.canUndo },
+            { role: 'redo', enabled: flags.canRedo },
+            { type: 'separator' },
+            { role: 'cut', enabled: flags.canCut },
+            { role: 'copy', enabled: flags.canCopy },
+            { role: 'paste', enabled: flags.canPaste },
+            { type: 'separator' },
+            { role: 'selectAll', enabled: flags.canSelectAll }
+        ]).popup({ window });
+    });
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
         if (/^(https?:\/\/|mailto:)/i.test(url)) {
             shell.openExternal(url).catch(error => console.warn(englishText("desktop.electron_main.failed_to_open_external_link"), error.message));

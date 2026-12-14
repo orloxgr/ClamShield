@@ -7815,6 +7815,21 @@
       "translation": "دستی، شیڈول اور شیلڈ اسکینز کے دوران مقامی YARA قواعد استعمال کریں۔",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "پیسٹ کرنے کے لیے کوئی متن نہیں ہے۔",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "کلپ بورڈ پڑھا نہیں جا سکا۔ API کلید کے خانے میں Ctrl+V استعمال کریں۔",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "کلپ بورڈ سے کلید پیسٹ کریں",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API کلید",

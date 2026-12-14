@@ -7815,6 +7815,21 @@
       "translation": "استخدم قواعد YARA المحلية أثناء عمليات الفحص اليدوية والمجدولة وShield.",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "لا يوجد نص للصقه.",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "تعذرت قراءة الحافظة. استخدم Ctrl+V في حقل مفتاح API.",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "لصق المفتاح من الحافظة",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotal API مفتاح",

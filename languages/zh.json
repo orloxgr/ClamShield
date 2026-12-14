@@ -7815,6 +7815,21 @@
       "translation": "在手动、计划和 Shield 扫描期间使用本地 YARA 规则。",
       "maxChars": 64
     },
+    "settings.clipboard_has_no_text": {
+      "StringInEng": "Clipboard has no text to paste.",
+      "translation": "剪贴板中没有可粘贴的文本。",
+      "maxChars": 31
+    },
+    "settings.clipboard_paste_failed": {
+      "StringInEng": "Could not read the clipboard. Use Ctrl+V in the API key field.",
+      "translation": "无法读取剪贴板。请在 API 密钥输入框中按 Ctrl+V。",
+      "maxChars": 62
+    },
+    "settings.paste_key_from_clipboard": {
+      "StringInEng": "Paste key from clipboard",
+      "translation": "从剪贴板粘贴密钥",
+      "maxChars": 24
+    },
     "settings.virustotal_api_key": {
       "StringInEng": "VirusTotal API key",
       "translation": "VirusTotalAPI键",

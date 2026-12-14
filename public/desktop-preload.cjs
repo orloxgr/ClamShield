@@ -1,6 +1,7 @@
 const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("clamshieldDesktop", {
     openExternal: (url) => ipcRenderer.invoke("clamshield-open-external", url),
+    readClipboardText: () => ipcRenderer.invoke("clamshield-read-settings-clipboard"),
     reportError: (error) => ipcRenderer.invoke("clamshield-ui-error", error),
     copyDiagnostics: () => ipcRenderer.invoke("clamshield-copy-diagnostics"),
     openLogs: () => ipcRenderer.invoke("clamshield-open-logs"),
