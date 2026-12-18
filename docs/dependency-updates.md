@@ -1,8 +1,8 @@
 # Dependency maintenance
 
-Use Node.js 26.14.0 or newer and `npm ci`. The lockfile fixes the complete
+Use Node.js 26.15.1 or newer, npm 12.2.3 or newer, and `npm ci`. The lockfile fixes the complete
 dependency tree; direct dependencies track stable current releases. Electron
-45.6.1 includes its own Node runtime (24.23.0), separate from the developer's
+45.8.2 includes its own Node runtime (24.24.0), separate from the developer's
 Node installation. ClamAV and YARA are downloaded separately from their official
 latest releases; their versions are not pinned by the ClamShield installer.
 
@@ -21,12 +21,17 @@ Other transitive versions follow their owning packages' API compatibility ranges
 the latest version of a parent package does not imply every nested package has
 the same major version as its latest standalone release.
 
-The Windows build selects NSIS 3.12 and Windows Kits 10.0.26100.0 explicitly
-through electron-builder's current toolset bundles. The installer wrapper also
+The Windows build selects NSIS 3.13 (bundle 2.0.4) and Windows Kits 10.0.26100.0
+(signing bundle 1.3.3) explicitly. `scripts/build-toolsets.json` pins the publisher
+SHA-256 digests. The compatibility adapter extends only the stable packager's
+two toolset-version enums and signing inventory; other configuration validation
+remains active. NSIS uses the supported directory overrides for the verified
+unified bundle. The installer wrapper also
 uses the verified 7-Zip 26.06 executable. Custom NSIS page functions are emitted
 after plugin directory registration so the unified bundle can resolve
-nsDialogs consistently. The packaging wrapper bundles are labelled beta by
-electron-builder; the compiler and signing tools themselves are stable versions.
+nsDialogs consistently. In PowerShell, use `npm.cmd` when forwarding explicit
+build arguments, for example `npm.cmd run build:exe -- --win nsis --x64 --publish never`,
+so npm 12 receives the argument separator unchanged.
 
 ## Native SaneSecurity tools
 

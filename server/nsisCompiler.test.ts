@@ -9,6 +9,16 @@ import { spawnSync } from 'node:child_process';
 const require = createRequire(import.meta.url);
 const { nativeNsisCommand } = require('../scripts/run-electron-builder.cjs');
 
+test('reviewed current toolsets pass schema validation without allowing unknown versions or options', () => {
+    require('../scripts/build-toolsets.cjs').configureSigningToolset();
+    const { validateSchema } = require('app-builder-lib/out/util/config/schemaValidator');
+    const schema = require('app-builder-lib/scheme.json');
+    const configured = require('../package.json').build.toolsets;
+    assert.doesNotThrow(() => validateSchema(schema, { toolsets: configured }));
+    assert.throws(() => validateSchema(schema, { toolsets: { ...configured, nsis: '999.0.0' } }), /Invalid configuration/);
+    assert.throws(() => validateSchema(schema, { toolsets: configured, unrecognizedOption: true }), /Invalid configuration/);
+});
+
 test('NSIS uses the verified bundle executable and its resource directory without a batch shell', t => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'clamshield-nsis-'));
     t.after(() => {
@@ -31,8 +41,17 @@ test('NSIS uses the verified bundle executable and its resource directory withou
 
 test('Windows native NSIS compiler preserves quoted installer commands', { skip: process.platform !== 'win32' }, async t => {
     // Use the same checksum-verified bundle resolution as the actual build.
+    const savedDirectory = process.env.ELECTRON_BUILDER_NSIS_DIR;
+    const savedResources = process.env.ELECTRON_BUILDER_NSIS_RESOURCES_DIR;
+    t.after(() => {
+        if (savedDirectory === undefined) delete process.env.ELECTRON_BUILDER_NSIS_DIR;
+        else process.env.ELECTRON_BUILDER_NSIS_DIR = savedDirectory;
+        if (savedResources === undefined) delete process.env.ELECTRON_BUILDER_NSIS_RESOURCES_DIR;
+        else process.env.ELECTRON_BUILDER_NSIS_RESOURCES_DIR = savedResources;
+    });
+    await require('../scripts/build-toolsets.cjs').prepareNsisToolset();
     const { getMakeNsisPath } = require('app-builder-lib/out/toolsets/windows');
-    const tool = nativeNsisCommand(await getMakeNsisPath('1.2.1'));
+    const tool = nativeNsisCommand(await getMakeNsisPath(require('../scripts/build-toolsets.json').nsis.version));
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'clamshield-nsis-quotes-'));
     t.after(() => {
         assert.equal(path.dirname(path.resolve(root)), path.resolve(os.tmpdir()));

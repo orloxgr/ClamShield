@@ -13,6 +13,9 @@ if (process.platform === 'win32') {
     process.env.ELECTRON_BUILDER_7ZIP_PATH = path.join(directory, 'archive', 'ucrt64', 'bin', '7z.exe');
 }
 const require = createRequire(import.meta.url);
+if (process.platform === 'win32') {
+    await require('./build-toolsets.cjs').prepareNsisToolset();
+}
 const child = spawn(process.execPath, [path.join(root, 'scripts', 'run-electron-builder.cjs'), ...process.argv.slice(2)], {
     cwd: root, env: process.env, stdio: 'inherit', windowsHide: true
 });

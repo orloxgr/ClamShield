@@ -14,6 +14,7 @@ function nativeNsisCommand(tool) {
 
 function configureNativeNsis() {
   if (process.platform !== 'win32') return;
+  require('./build-toolsets.cjs').configureSigningToolset();
   const toolsets = require('app-builder-lib/out/toolsets/windows');
   const getMakeNsisPath = toolsets.getMakeNsisPath;
   toolsets.getMakeNsisPath = async (...args) => nativeNsisCommand(await getMakeNsisPath(...args));

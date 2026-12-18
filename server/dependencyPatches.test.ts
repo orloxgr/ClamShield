@@ -13,14 +13,14 @@ test("the Windows watcher fix is verified and refuses changed dependency code or
         fs.mkdirSync(directory, { recursive: true });
         const manifest = path.join(directory, "package.json");
         const source = path.join(directory, "reconcile.js");
-        fs.writeFileSync(manifest, JSON.stringify({ version: "6.0.0" }));
+        fs.writeFileSync(manifest, JSON.stringify({ version: "6.0.1" }));
         fs.copyFileSync("node_modules/chokidar/reconcile.js", source);
         assert.doesNotThrow(() => verifyOrApply(root, true));
         assert.doesNotThrow(() => verifyOrApply(root));
         fs.appendFileSync(source, "\n// unexpected modification\n");
         assert.throws(() => verifyOrApply(root, true), /differs from pinned upstream/);
         assert.throws(() => verifyOrApply(root), /Refusing to patch/);
-        fs.writeFileSync(manifest, JSON.stringify({ version: "6.0.1" }));
+        fs.writeFileSync(manifest, JSON.stringify({ version: "6.0.2" }));
         assert.throws(() => verifyOrApply(root), /changed version/);
     } finally {
         const resolved = path.resolve(root);

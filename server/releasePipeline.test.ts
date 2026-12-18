@@ -129,7 +129,7 @@ test('release runs the shared full CI suite before audit, packaging, signatures,
   assert.ok(common.runs.steps.some((s:any)=>s.run==='npm test'));
   for(const command of ['npm run test:desktop-navigation','node scripts/test-desktop-alerts.cjs','npm run test:virustotal-ui','npm run test:localization-ui'])assert.ok(common.runs.steps.some((s:any)=>s.run===command));
   const steps=release.jobs.build.steps;
-  const ordered=[steps.findIndex((s:any)=>s.uses==='./.github/actions/validate'),steps.findIndex((s:any)=>s.run==='npm run audit:security'),steps.findIndex((s:any)=>s.run?.includes('npm run build:exe')),steps.findIndex((s:any)=>s.run==='node scripts/finalize-release.cjs'),steps.findIndex((s:any)=>s.run?.includes('verify-release-signatures.ps1')),steps.findIndex((s:any)=>s.run?.includes('release-manifest.cjs create')),steps.findIndex((s:any)=>s.uses?.startsWith('actions/attest@'))];
+  const ordered=[steps.findIndex((s:any)=>s.uses==='./.github/actions/validate'),steps.findIndex((s:any)=>s.run==='npm run audit:security'),steps.findIndex((s:any)=>/npm(?:\.cmd)? run build:exe/.test(s.run || '')),steps.findIndex((s:any)=>s.run==='node scripts/finalize-release.cjs'),steps.findIndex((s:any)=>s.run?.includes('verify-release-signatures.ps1')),steps.findIndex((s:any)=>s.run?.includes('release-manifest.cjs create')),steps.findIndex((s:any)=>s.uses?.startsWith('actions/attest@'))];
   assert.ok(ordered.every((index:number,i:number)=>index>=0&&(!i||index>ordered[i-1])));
   assert.equal(release.jobs.build.permissions.contents,'read');
   assert.equal(release.jobs.publish.permissions.contents,'write');

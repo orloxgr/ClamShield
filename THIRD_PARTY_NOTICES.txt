@@ -42,7 +42,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-@types/react 19.3.3
+@types/react 19.3.4
 node_modules/@types/react
 Declared license: MIT
 
@@ -314,7 +314,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-chokidar 6.0.0
+chokidar 6.0.1
 node_modules/chokidar
 Declared license: MIT
 
@@ -1044,7 +1044,7 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-form-data 4.0.6
+form-data 4.0.7
 node_modules/form-data
 Declared license: MIT
 
@@ -1691,7 +1691,7 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-lucide-react 1.89.0
+lucide-react 1.94.0
 node_modules/lucide-react
 Declared license: ISC
 
@@ -2154,7 +2154,7 @@ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-qs 6.17.1
+qs 6.17.2
 node_modules/qs
 Declared license: BSD-3-Clause
 
@@ -2305,7 +2305,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-react-router 8.5.3
+react-router 8.5.5
 node_modules/react-router
 Declared license: MIT
 
@@ -2864,7 +2864,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-tar 8.1.5
+tar 8.1.9
 node_modules/tar
 Declared license: BlueOak-1.0.0
 

@@ -2,12 +2,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
-// Chokidar 6.0.0's Windows root-parent subscription can rescan a root before
+// Chokidar 6.0.1's Windows root-parent subscription can rescan a root before
 // its initial enumeration finishes. That bypasses ignoreInitial and emits old
 // files as new downloads. Keep this explicit, versioned patch until an upstream
 // release fixes the race; do not silently apply it to a different dependency.
-const upstreamHash = '4eae2746da12302e224a3aa1422a4852294fd00a1eb64604c5eb02aa6c0b0484';
-const patchedHash = '9ea0de0f80c82d13be7d71d6f166803a06585e37066a995ba7bf4f4455a9811a';
+const upstreamHash = 'd5c9846efd272b274be42c1a0fdbfb22401e61b4e07f1943ff7c36cffede6f9e';
+const patchedHash = '3fbe9a222ad5a62037f4ddbbc96badea0265ef19dda26c7e9c69999d528ffc64';
 const edits = [
     ['    watchRootParent(dir, wh) {',
      '    watchRootParent(dir, wh, runWhenInitialized = (run) => run()) {'],
@@ -63,7 +63,7 @@ const hash = source => createHash('sha256').update(source).digest('hex');
 function verifyOrApply(root = path.resolve(__dirname, '..'), checkOnly = false) {
     const directory = path.join(root, 'node_modules', 'chokidar');
     const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'package.json'), 'utf8'));
-    if (manifest.version !== '6.0.0')
+    if (manifest.version !== '6.0.1')
         throw new Error('Chokidar changed version. Review/remove the Windows startup patch before building.');
     const file = path.join(directory, 'reconcile.js');
     const source = fs.readFileSync(file, 'utf8');
@@ -71,14 +71,14 @@ function verifyOrApply(root = path.resolve(__dirname, '..'), checkOnly = false) 
         return;
     }
     if (hash(source) !== upstreamHash)
-        throw new Error('Chokidar source differs from pinned upstream 6.0.0. Refusing to patch it.');
+        throw new Error('Chokidar source differs from pinned upstream 6.0.1. Refusing to patch it.');
     if (checkOnly)
         throw new Error('Missing Chokidar Windows startup fix. Run npm install before building.');
     const patched = patchedSource(source);
     if (hash(patched) !== patchedHash)
         throw new Error('Chokidar startup patch did not produce the reviewed source.');
     fs.writeFileSync(file, patched);
-    console.log('Applied Chokidar 6.0.0 Windows startup fix.');
+    console.log('Applied Chokidar 6.0.1 Windows startup fix.');
 }
 
 module.exports = { verifyOrApply };

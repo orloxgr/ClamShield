@@ -9,6 +9,7 @@ const certSubject = process.env.CLAMSHIELD_CODESIGN_SUBJECT || "ClamShield Local
 const certSha1 = process.env.CLAMSHIELD_CODESIGN_SHA1;
 
 async function findSigntool() {
+  require('./build-toolsets.cjs').configureSigningToolset();
   const candidates = [
     process.env.SIGNTOOL_EXE,
     "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\x64\\signtool.exe"
@@ -17,7 +18,7 @@ async function findSigntool() {
   const existing = candidates.find((candidate) => fs.existsSync(candidate));
   if (existing) return existing;
   const { getSignToolPath } = require('app-builder-lib/out/toolsets/windows');
-  return (await getSignToolPath('1.1.0', true)).path;
+  return (await getSignToolPath(require('./build-toolsets.json').winCodeSign.version, true)).path;
 }
 
 function existing(paths) {

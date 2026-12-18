@@ -15,6 +15,12 @@ and [distribution review](distribution-review.md). After dependency changes, run
 release validation require `npm run licenses:check` to pass. The packager includes
 the policies, project license and third-party notice bundle in subsequent builds.
 
+Windows build-tool bundle versions and publisher SHA-256 digests are recorded in
+`scripts/build-toolsets.json` and must match `build.toolsets` in `package.json`.
+The build resolves the reviewed NSIS bundle through the packager's verified
+downloader and directory overrides; signing uses the reviewed signing-tool
+inventory. Refresh these together when updating the build tools.
+
 SignPath Foundation integration is being prepared. The PFX-based configuration
 below remains the current workflow; Foundation signing must not be claimed until
 acceptance, configuration and a verified test build.
