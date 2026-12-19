@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-11-05
+Last updated: 2026-12-18
 
 ClamShield is a free, open-source Windows application maintained by Byron Iniotakis
 ([orloxgr](https://github.com/orloxgr)). This policy describes the desktop
@@ -116,6 +116,16 @@ then operate under their own settings and
 These Windows services are distinct from ClamShield's optional VirusTotal uploads.
 
 ## Reports, external links and support
+
+For official ClamAV detections, **Report false positive** opens a report preview.
+**Open report form** opens the provider's website for manual reporting and does
+not upload a sample. The separate **Direct submit** button submits the detected
+file, its base filename, detection name, and the user's name and email to Cisco
+Talos using ClamAV's `clamsubmit`. Name and email are remembered locally for
+subsequent reports. A temporary copy is checked against the detection's SHA-256
+before submission and removed afterwards. ClamAV states that submitted files
+are retained indefinitely and are not shared outside Cisco through this channel.
+See [ClamAV submission FAQ](https://docs.clamav.net/faq/faq-malware-fp-reports.html).
 
 Opening a hash report, provider website, email composer or false-positive form
 connects the user's browser or mail application to that service. Prepared reports

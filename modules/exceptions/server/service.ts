@@ -7,6 +7,7 @@ import { getFalsePositiveProvider } from "./reports";
 import { insertExceptionReportRow, insertExceptionRow } from "./rows";
 import { existsSync } from "fs";
 import path from "path";
+import { isVirusTotalFinding } from "../../../addons/virustotal/shared/finding";
 
 export async function getExceptions() {
     await ensureAppStateReady();
@@ -108,7 +109,7 @@ export async function rememberExceptionDetection(result: any, addedFrom = "unkno
     const report = {
         originalPath: path.resolve(result.originalPath),
         threatName: String(result.threatName || "Unknown Threat"),
-        engine: String(result.engine || (String(result.threatName || "").startsWith("YARA:") ? "YARA" : "ClamAV")),
+        engine: isVirusTotalFinding(result) ? "VirusTotal" : String(result.engine || (String(result.threatName || "").startsWith("YARA:") ? "YARA" : "ClamAV")),
         source: String(result.source || "scan"),
         addedFrom,
         yaraRuleset: result.yaraRuleset ? String(result.yaraRuleset) : "",
@@ -168,7 +169,7 @@ export function buildFalsePositiveReport(report: any) {
         details,
         url,
         emailUrls,
-        requiresSample: provider.id !== "yara-forge"
+        requiresSample: !["yara-forge", "virustotal"].includes(provider.id)
     };
 }
 

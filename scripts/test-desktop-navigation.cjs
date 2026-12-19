@@ -20,7 +20,8 @@ if (!process.versions.electron) {
   process.exit(result.status ?? 1);
 }
 
-const { app, BrowserWindow, ipcMain } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu } = require('electron');
+require('../public/desktop-context-menu.cjs').installContextMenus(app);
 const http = require('node:http');
 const ts = require('./test-source.cjs');
 const { buildSync } = require('esbuild');
@@ -42,6 +43,42 @@ async function until(predicate, timeout = 7000) {
 app.whenReady().then(async () => {
   let win, server;
   try {
+    // Use real Chromium context-menu events in both the main and secondary
+    // window. Capture native menus without opening one or touching the clipboard.
+    const popup = Menu.prototype.popup;
+    const menus = [];
+    Menu.prototype.popup = function(options) { menus.push({ menu: this, window: options.window }); };
+    const menuWindows = [];
+    try {
+      for (let i=0;i<2;i++) {
+        const fixture = new BrowserWindow({ show: false, width: 800, height: 600, webPreferences: { contextIsolation: true, nodeIntegration: false } });
+        menuWindows.push(fixture);
+        await fixture.loadURL('data:text/html,' + encodeURIComponent('<html><body><pre id="details">CLAMSUBMIT_HTTP_403 REPORT_FORM</pre><input id="contact" value="Test Person"></body></html>'));
+        const rightClick = async id => {
+          const point = await fixture.webContents.executeJavaScript(`(()=>{const e=document.getElementById(${JSON.stringify(id)});const r=e.getBoundingClientRect();return {x:Math.round(r.x+8),y:Math.round(r.y+r.height/2)};})()`);
+          const count = menus.length;
+          fixture.webContents.sendInputEvent({type:'mouseDown',button:'right',clickCount:1,...point});
+          fixture.webContents.sendInputEvent({type:'mouseUp',button:'right',clickCount:1,...point});
+          await until(()=>menus.length>count);
+          const result = menus.at(-1);assert.equal(result.window,fixture);
+          return result.menu.items.filter(item=>item.type!=='separator');
+        };
+        await fixture.webContents.executeJavaScript(`(()=>{const range=document.createRange();range.selectNodeContents(document.getElementById('details'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);})()`);
+        const selected = await rightClick('details');
+        assert.deepEqual(selected.map(item=>item.role),['copy','selectall']);
+        assert.equal(selected[0].enabled,true,'Selected diagnostic text must be copyable');
+        assert.equal(selected[1].enabled,true);
+        await fixture.webContents.executeJavaScript(`getSelection().removeAllRanges();document.getElementById('contact').focus();document.getElementById('contact').select()`);
+        const editable = await rightClick('contact');
+        assert.deepEqual(editable.map(item=>item.role),['undo','redo','cut','copy','paste','selectall']);
+        assert.equal(editable.find(item=>item.role==='copy').enabled,true);
+        assert.equal(editable.find(item=>item.role==='cut').enabled,true);
+      }
+      console.log('PASS: right-click copies selected diagnostic text and retains editing menus in main and secondary windows.');
+    } finally {
+      Menu.prototype.popup = popup;
+      for (const fixture of menuWindows) if (!fixture.isDestroyed()) fixture.destroy();
+    }
     const bundle = buildSync({ stdin: { contents: `
       import React, { useEffect } from 'react';
       import { createRoot } from 'react-dom/client';

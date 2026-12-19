@@ -1,4 +1,5 @@
 // HTTP entry points for this feature. Business services and workers live alongside them.
+export { registerClamSubmitRoutes } from "./routes/clamSubmit";
 export { registerPostApiContextMenuExceptions } from "./routes/postApiContextMenuExceptions";
 export { registerGetApiExceptions } from "./routes/getApiExceptions";
 export { registerGetApiExceptionsReporting } from "./routes/getApiExceptionsReporting";

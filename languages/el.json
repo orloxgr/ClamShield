@@ -9,6 +9,121 @@
     "reviewers": []
   },
   "strings": {
+    "exceptions.clamsubmit.direct_submit": {
+      "StringInEng": "Direct submit",
+      "translation": "Άμεση υποβολή",
+      "maxChars": 13
+    },
+    "exceptions.clamsubmit.back_to_report": {
+      "StringInEng": "Back to report",
+      "translation": "Στην αναφορά",
+      "maxChars": 14
+    },
+    "exceptions.vt_report.guidance": {
+      "StringInEng": "Open this file's VirusTotal report.",
+      "translation": "Ανοίξτε την αναφορά VirusTotal του αρχείου.",
+      "maxChars": 35
+    },
+    "exceptions.vt_report.hash_missing": {
+      "StringInEng": "This record has no file hash. Scan the file again to identify the report.",
+      "translation": "Δεν υπάρχει hash στην εγγραφή. Σαρώστε ξανά το αρχείο για να βρείτε την αναφορά.",
+      "maxChars": 73
+    },
+    "exceptions.vt_report.open_report": {
+      "StringInEng": "Open VT report",
+      "translation": "Αναφορά VT",
+      "maxChars": 14
+    },
+    "exceptions.clamsubmit.contact_required": {
+      "StringInEng": "Enter your name and a valid email address.",
+      "translation": "Συμπληρώστε όνομα και έγκυρο email.",
+      "maxChars": 42
+    },
+    "exceptions.clamsubmit.timeout": {
+      "StringInEng": "ClamAV did not confirm submission before the timeout. Check your connection and retry.",
+      "translation": "Έληξε η αναμονή χωρίς επιβεβαίωση από το ClamAV. Ελέγξτε τη σύνδεση και ξαναδοκιμάστε.",
+      "maxChars": 86
+    },
+    "exceptions.clamsubmit.failed": {
+      "StringInEng": "ClamAV did not confirm submission. Please try again later.",
+      "translation": "Το ClamAV δεν επιβεβαίωσε την αποστολή. Δοκιμάστε ξανά αργότερα.",
+      "maxChars": 58
+    },
+    "exceptions.clamsubmit.tool_unavailable": {
+      "StringInEng": "clamsubmit is unavailable. Install or update ClamAV in Updates.",
+      "translation": "Το clamsubmit δεν είναι διαθέσιμο. Εγκαταστήστε ή ενημερώστε το ClamAV από τις Ενημερώσεις.",
+      "maxChars": 63
+    },
+    "exceptions.clamsubmit.blocked": {
+      "StringInEng": "The ClamAV website blocked clamsubmit. Submission was not confirmed. Try again later.",
+      "translation": "Η ιστοσελίδα ClamAV μπλόκαρε το clamsubmit. Η αποστολή δεν επιβεβαιώθηκε. Δοκιμάστε ξανά αργότερα.",
+      "maxChars": 85
+    },
+    "exceptions.clamsubmit.missing_report": {
+      "StringInEng": "This exception no longer has a detection report. Scan the file again.",
+      "translation": "Η εξαίρεση δεν έχει πλέον αναφορά ανίχνευσης. Σαρώστε ξανά το αρχείο.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.official_only": {
+      "StringInEng": "clamsubmit accepts official ClamAV findings only. Report this signature to its provider.",
+      "translation": "Το clamsubmit δέχεται μόνο επίσημες ανιχνεύσεις ClamAV. Αναφέρετε την υπογραφή στον πάροχό της.",
+      "maxChars": 88
+    },
+    "exceptions.clamsubmit.hash_unavailable": {
+      "StringInEng": "The detection has no file hash. Scan the file again before reporting.",
+      "translation": "Δεν υπάρχει hash για την ανίχνευση. Σαρώστε ξανά το αρχείο πριν την αναφορά.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.file_unavailable": {
+      "StringInEng": "The detected file is unavailable. Restore access to it and retry.",
+      "translation": "Το αρχείο δεν είναι διαθέσιμο. Αποκαταστήστε την πρόσβαση και ξαναδοκιμάστε.",
+      "maxChars": 65
+    },
+    "exceptions.clamsubmit.file_changed": {
+      "StringInEng": "The file has changed since detection. Scan it again before reporting.",
+      "translation": "Το αρχείο άλλαξε μετά την ανίχνευση. Σαρώστε το ξανά πριν την αναφορά.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.status_save_failed": {
+      "StringInEng": "The report was submitted, but its local status could not be saved.",
+      "translation": "Η αναφορά εστάλη, αλλά δεν αποθηκεύτηκε η τοπική της κατάσταση.",
+      "maxChars": 66
+    },
+    "exceptions.clamsubmit.contact_load_failed": {
+      "StringInEng": "Could not load contact details. Retry.",
+      "translation": "Δεν φορτώθηκαν τα στοιχεία επικοινωνίας. Ξαναδοκιμάστε.",
+      "maxChars": 38
+    },
+    "exceptions.clamsubmit.sending": {
+      "StringInEng": "Submitting to Cisco Talos…",
+      "translation": "Αποστολή στο Cisco Talos…",
+      "maxChars": 26
+    },
+    "exceptions.clamsubmit.success": {
+      "StringInEng": "Report submitted to Cisco Talos.",
+      "translation": "Η αναφορά εστάλη στο Cisco Talos.",
+      "maxChars": 32
+    },
+    "exceptions.clamsubmit.name": {
+      "StringInEng": "Name",
+      "translation": "Όνομα",
+      "maxChars": 4
+    },
+    "exceptions.clamsubmit.email": {
+      "StringInEng": "Email",
+      "translation": "Email",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.retry": {
+      "StringInEng": "Retry",
+      "translation": "Επανάληψη",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.submitted": {
+      "StringInEng": "Submitted to Cisco Talos",
+      "translation": "Εστάλη στο Cisco Talos",
+      "maxChars": 24
+    },
     "backend.bootstrap.ts.a_requested_interface_resource_was_not_found": {
       "StringInEng": "A requested interface resource was not found.",
       "translation": "Δεν βρέθηκε ένας πόρος διεπαφής που ζητήθηκε.",

@@ -9,6 +9,121 @@
     "reviewers": []
   },
   "strings": {
+    "exceptions.clamsubmit.direct_submit": {
+      "StringInEng": "Direct submit",
+      "translation": "Kirim langsung",
+      "maxChars": 13
+    },
+    "exceptions.clamsubmit.back_to_report": {
+      "StringInEng": "Back to report",
+      "translation": "Kembali ke laporan",
+      "maxChars": 14
+    },
+    "exceptions.vt_report.guidance": {
+      "StringInEng": "Open this file's VirusTotal report.",
+      "translation": "Buka laporan VirusTotal untuk berkas ini.",
+      "maxChars": 35
+    },
+    "exceptions.vt_report.hash_missing": {
+      "StringInEng": "This record has no file hash. Scan the file again to identify the report.",
+      "translation": "Rekaman ini tidak memiliki hash. Pindai ulang berkas untuk menemukan laporan.",
+      "maxChars": 73
+    },
+    "exceptions.vt_report.open_report": {
+      "StringInEng": "Open VT report",
+      "translation": "Laporan VT",
+      "maxChars": 14
+    },
+    "exceptions.clamsubmit.contact_required": {
+      "StringInEng": "Enter your name and a valid email address.",
+      "translation": "Masukkan nama dan email yang valid.",
+      "maxChars": 42
+    },
+    "exceptions.clamsubmit.timeout": {
+      "StringInEng": "ClamAV did not confirm submission before the timeout. Check your connection and retry.",
+      "translation": "ClamAV tidak mengonfirmasi pengiriman tepat waktu. Periksa koneksi dan coba lagi.",
+      "maxChars": 86
+    },
+    "exceptions.clamsubmit.failed": {
+      "StringInEng": "ClamAV did not confirm submission. Please try again later.",
+      "translation": "ClamAV tidak mengonfirmasi pengiriman. Coba lagi nanti.",
+      "maxChars": 58
+    },
+    "exceptions.clamsubmit.tool_unavailable": {
+      "StringInEng": "clamsubmit is unavailable. Install or update ClamAV in Updates.",
+      "translation": "clamsubmit tidak tersedia. Instal atau perbarui ClamAV di Pembaruan.",
+      "maxChars": 63
+    },
+    "exceptions.clamsubmit.blocked": {
+      "StringInEng": "The ClamAV website blocked clamsubmit. Submission was not confirmed. Try again later.",
+      "translation": "Situs ClamAV memblokir clamsubmit. Pengiriman tidak dikonfirmasi. Coba lagi nanti.",
+      "maxChars": 85
+    },
+    "exceptions.clamsubmit.missing_report": {
+      "StringInEng": "This exception no longer has a detection report. Scan the file again.",
+      "translation": "Pengecualian ini tidak lagi memiliki laporan deteksi. Pindai ulang berkas.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.official_only": {
+      "StringInEng": "clamsubmit accepts official ClamAV findings only. Report this signature to its provider.",
+      "translation": "clamsubmit hanya menerima deteksi resmi ClamAV. Laporkan tanda tangan ini ke penyedianya.",
+      "maxChars": 88
+    },
+    "exceptions.clamsubmit.hash_unavailable": {
+      "StringInEng": "The detection has no file hash. Scan the file again before reporting.",
+      "translation": "Deteksi tidak memiliki hash berkas. Pindai ulang sebelum melaporkan.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.file_unavailable": {
+      "StringInEng": "The detected file is unavailable. Restore access to it and retry.",
+      "translation": "Berkas tidak tersedia. Pulihkan akses dan coba lagi.",
+      "maxChars": 65
+    },
+    "exceptions.clamsubmit.file_changed": {
+      "StringInEng": "The file has changed since detection. Scan it again before reporting.",
+      "translation": "Berkas berubah setelah deteksi. Pindai ulang sebelum melaporkan.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.status_save_failed": {
+      "StringInEng": "The report was submitted, but its local status could not be saved.",
+      "translation": "Laporan terkirim, tetapi status lokalnya tidak dapat disimpan.",
+      "maxChars": 66
+    },
+    "exceptions.clamsubmit.contact_load_failed": {
+      "StringInEng": "Could not load contact details. Retry.",
+      "translation": "Gagal memuat kontak. Coba lagi.",
+      "maxChars": 38
+    },
+    "exceptions.clamsubmit.sending": {
+      "StringInEng": "Submitting to Cisco Talos…",
+      "translation": "Mengirim ke Cisco Talos…",
+      "maxChars": 26
+    },
+    "exceptions.clamsubmit.success": {
+      "StringInEng": "Report submitted to Cisco Talos.",
+      "translation": "Laporan terkirim ke Cisco Talos.",
+      "maxChars": 32
+    },
+    "exceptions.clamsubmit.name": {
+      "StringInEng": "Name",
+      "translation": "Nama",
+      "maxChars": 4
+    },
+    "exceptions.clamsubmit.email": {
+      "StringInEng": "Email",
+      "translation": "Email",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.retry": {
+      "StringInEng": "Retry",
+      "translation": "Coba lagi",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.submitted": {
+      "StringInEng": "Submitted to Cisco Talos",
+      "translation": "Terkirim ke Cisco Talos",
+      "maxChars": 24
+    },
     "backend.bootstrap.ts.a_requested_interface_resource_was_not_found": {
       "StringInEng": "A requested interface resource was not found.",
       "translation": "Sumber daya antarmuka yang diminta tidak ditemukan.",

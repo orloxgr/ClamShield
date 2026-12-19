@@ -171,3 +171,24 @@ test("confirmation is persisted and deleted exceptions cannot subsequently be ma
     f.db.close();
   }
 });
+
+test("manual form actions preserve direct submission receipts; reset returns the authoritative report without stale receipt fields", async () => {
+  const f = fixture();
+  try {
+    const confirmed = { ...f.payload(), reportStatus: "submitted", reportSentAt: 456, clamSubmitSubmittedAt: 456, sha256: "a".repeat(64) };
+    f.db.prepare("UPDATE exception_reports SET payload=?").run(JSON.stringify(confirmed));
+    for (const action of ["prepare", "sent"]) {
+      const result = await f.request("/api/exceptions/report-status", { path: "C:\\test.exe", action });
+      assert.equal(result.body.reportStatus, "submitted");
+      assert.equal(result.body.report.clamSubmitSubmittedAt, 456);
+      assert.equal(result.body.reportSentAt, 456);
+    }
+    const reset = await f.request("/api/exceptions/report-status", { path: "C:\\test.exe", action: "reset" });
+    assert.equal(reset.body.reportStatus, "not_reported");
+    assert.equal(reset.body.report.clamSubmitSubmittedAt, undefined);
+    assert.equal(reset.body.report.reportSentAt, undefined);
+    assert.equal(reset.body.report.sha256, confirmed.sha256);
+    assert.equal(reset.body.report.threatName, confirmed.threatName);
+    assert.equal(JSON.stringify(reset.body.report), JSON.stringify(f.payload()));
+  } finally { f.db.close(); }
+});

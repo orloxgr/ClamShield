@@ -9,6 +9,121 @@
     "reviewers": []
   },
   "strings": {
+    "exceptions.clamsubmit.direct_submit": {
+      "StringInEng": "Direct submit",
+      "translation": "Envio direto",
+      "maxChars": 13
+    },
+    "exceptions.clamsubmit.back_to_report": {
+      "StringInEng": "Back to report",
+      "translation": "Voltar ao relatório",
+      "maxChars": 14
+    },
+    "exceptions.vt_report.guidance": {
+      "StringInEng": "Open this file's VirusTotal report.",
+      "translation": "Abra o relatório VirusTotal deste ficheiro.",
+      "maxChars": 35
+    },
+    "exceptions.vt_report.hash_missing": {
+      "StringInEng": "This record has no file hash. Scan the file again to identify the report.",
+      "translation": "Este registo não tem hash. Analise o ficheiro novamente para identificar o relatório.",
+      "maxChars": 73
+    },
+    "exceptions.vt_report.open_report": {
+      "StringInEng": "Open VT report",
+      "translation": "Relatório VT",
+      "maxChars": 14
+    },
+    "exceptions.clamsubmit.contact_required": {
+      "StringInEng": "Enter your name and a valid email address.",
+      "translation": "Introduza o nome e um email válido.",
+      "maxChars": 42
+    },
+    "exceptions.clamsubmit.timeout": {
+      "StringInEng": "ClamAV did not confirm submission before the timeout. Check your connection and retry.",
+      "translation": "O ClamAV não confirmou o envio a tempo. Verifique a ligação e tente novamente.",
+      "maxChars": 86
+    },
+    "exceptions.clamsubmit.failed": {
+      "StringInEng": "ClamAV did not confirm submission. Please try again later.",
+      "translation": "O ClamAV não confirmou o envio. Tente mais tarde.",
+      "maxChars": 58
+    },
+    "exceptions.clamsubmit.tool_unavailable": {
+      "StringInEng": "clamsubmit is unavailable. Install or update ClamAV in Updates.",
+      "translation": "clamsubmit indisponível. Instale ou atualize o ClamAV em Atualizações.",
+      "maxChars": 63
+    },
+    "exceptions.clamsubmit.blocked": {
+      "StringInEng": "The ClamAV website blocked clamsubmit. Submission was not confirmed. Try again later.",
+      "translation": "O site ClamAV bloqueou o clamsubmit. O envio não foi confirmado. Tente mais tarde.",
+      "maxChars": 85
+    },
+    "exceptions.clamsubmit.missing_report": {
+      "StringInEng": "This exception no longer has a detection report. Scan the file again.",
+      "translation": "Esta exceção já não tem relatório de deteção. Analise o ficheiro novamente.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.official_only": {
+      "StringInEng": "clamsubmit accepts official ClamAV findings only. Report this signature to its provider.",
+      "translation": "O clamsubmit só aceita deteções oficiais do ClamAV. Informe o fornecedor da assinatura.",
+      "maxChars": 88
+    },
+    "exceptions.clamsubmit.hash_unavailable": {
+      "StringInEng": "The detection has no file hash. Scan the file again before reporting.",
+      "translation": "A deteção não tem hash. Analise o ficheiro antes de o reportar.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.file_unavailable": {
+      "StringInEng": "The detected file is unavailable. Restore access to it and retry.",
+      "translation": "O ficheiro está indisponível. Restabeleça o acesso e tente novamente.",
+      "maxChars": 65
+    },
+    "exceptions.clamsubmit.file_changed": {
+      "StringInEng": "The file has changed since detection. Scan it again before reporting.",
+      "translation": "O ficheiro mudou após a deteção. Analise-o novamente antes de o reportar.",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.status_save_failed": {
+      "StringInEng": "The report was submitted, but its local status could not be saved.",
+      "translation": "O relatório foi enviado, mas não foi possível guardar o estado local.",
+      "maxChars": 66
+    },
+    "exceptions.clamsubmit.contact_load_failed": {
+      "StringInEng": "Could not load contact details. Retry.",
+      "translation": "Não foi possível carregar os contactos. Tente novamente.",
+      "maxChars": 38
+    },
+    "exceptions.clamsubmit.sending": {
+      "StringInEng": "Submitting to Cisco Talos…",
+      "translation": "A enviar para Cisco Talos…",
+      "maxChars": 26
+    },
+    "exceptions.clamsubmit.success": {
+      "StringInEng": "Report submitted to Cisco Talos.",
+      "translation": "Relatório enviado para Cisco Talos.",
+      "maxChars": 32
+    },
+    "exceptions.clamsubmit.name": {
+      "StringInEng": "Name",
+      "translation": "Nome",
+      "maxChars": 4
+    },
+    "exceptions.clamsubmit.email": {
+      "StringInEng": "Email",
+      "translation": "Email",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.retry": {
+      "StringInEng": "Retry",
+      "translation": "Repetir",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.submitted": {
+      "StringInEng": "Submitted to Cisco Talos",
+      "translation": "Enviado para Cisco Talos",
+      "maxChars": 24
+    },
     "backend.bootstrap.ts.a_requested_interface_resource_was_not_found": {
       "StringInEng": "A requested interface resource was not found.",
       "translation": "Um recurso de interface solicitado não foi encontrado.",

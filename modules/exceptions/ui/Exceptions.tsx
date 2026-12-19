@@ -6,7 +6,8 @@ import DropdownSelect from "../../../src/components/DropdownSelect";
 import Modal from "../../../src/components/Modal";
 import { FilterField, ListPagination } from "../../../src/components/ListControls";
 import ExceptionReportDialog, { ReportStatusBadge, } from "../../../src/components/ExceptionReportDialog";
-import { exceptionApi, type ExceptionItem, itemStatus, originLabels, statusLabels, } from "../../../src/lib/exceptionReporting";
+import { exceptionApi, type ExceptionItem, itemStatus, originLabels, statusLabels, openReportUrl, } from "../../../src/lib/exceptionReporting";
+import { isVirusTotalFinding, virusTotalReportUrl } from "../../../addons/virustotal/shared/finding";
 import { formatSystemDateTime } from "../../../src/lib/dateFormat";
 const initialFilters = {
     search: "",
@@ -170,6 +171,7 @@ export default function ExceptionsPage() {
                 "ClamAV",
                 "SaneSecurity",
                 "SecuriteInfo",
+                "VirusTotal",
                 "YARA Forge",
                 "Unknown",
             ].map((v) => [v, v] as [
@@ -284,7 +286,15 @@ export default function ExceptionsPage() {
                   <ReportStatusBadge status={itemStatus(item)}/>
                   <div className="flex flex-wrap gap-2">
                     <button className={button} onClick={() => setDialog({ item, details: true })}>{t("exceptions.details")}</button>
-                    {localizeText(item.report && (<button className={button} onClick={() => setDialog({ item, details: false })}>{t("exceptions.report_false_positive")}</button>))}
+                    {localizeText(item.report && item.providerName !== "Unknown" && (<button className={button} disabled={busy} onClick={() => {
+                        if (isVirusTotalFinding(item.report)) {
+                            void run(async () => {
+                                const url = virusTotalReportUrl(item.report.sha256);
+                                if (!url) throw new Error(t("exceptions.vt_report.hash_missing"));
+                                await openReportUrl(url);
+                            });
+                        } else setDialog({ item, details: false });
+                    }}>{isVirusTotalFinding(item.report) ? t("exceptions.vt_report.open_report") : t("exceptions.report_false_positive")}</button>))}
                     <button className={button} disabled={busy} aria-label={t("exceptions.remove_from_exceptions_3d118d9", {
                         path: String(item.path)
                     })} onClick={() => beginRemoval([item.path])}>

@@ -253,14 +253,21 @@ The page also includes `Recheck all with VT`, which clears existing VirusTotal l
 
 When an exception was created from a detection, the Exceptions page can prepare a false-positive report for the likely source:
 
-- ClamAV detections open the ClamAV false-positive report form.
+- Official ClamAV detections offer **Open report form** for manual reporting and **Direct submit** to send through ClamAV's `clamsubmit`. Direct submission remembers your name and email after the first report.
+- VirusTotal is shown as one provider, with **Open VT report** for its findings. Older exception records are also labeled and filtered as VirusTotal, separately from ClamAV.
 - SecuriteInfo detections open a pre-filled email/contact flow.
 - SaneSecurity detections open a pre-filled false-positive email.
 - YARA detections open a pre-filled YARA Forge GitHub issue.
 
-The report dialog shows the original detection details and editable report text, with explicit copy controls and provider-specific submission links. Opening the dialog does not change report status. Opening a submission channel or copying the report marks it as **Submission unconfirmed**; only **Mark as sent** changes it to **Reported by you**. This is the user's confirmation, not confirmation from the provider. Status can be reset without removing the exception. Existing records that only tracked opening a channel are shown as unconfirmed. ClamShield does not automatically send reports or attach samples.
+For official ClamAV findings, **Report false positive** opens a preview with detection details, editable report text and copy controls. **Open report form** opens the provider's website without uploading a file; completing that report is manual. **Direct submit**, beside it, sends the detected file and signature name through `clamsubmit`, without a second confirmation. The file must still match the detection's SHA-256. **Submitted to Cisco Talos** is recorded only when the tool confirms successful submission; a failed direct submission shows an error and **Retry**, and **Back to report** returns to the manual reporting options. Opening a report preview or **Details** never sends a report.
+
+The ClamAV website may block `clamsubmit`, including with an HTTP 403 browser challenge even when ClamAV is current. Such a failure remains unconfirmed. Expand **Technical details** for the failure stage and HTTP status; these diagnostics are also logged without the sample path, contact details, cookies, or upload tokens. Updating ClamAV is not presented as a remedy for a website block.
+
+For manual reports, the dialog shows the detection details and editable text, with copy controls and provider-specific submission links. Opening a channel or copying the report marks it as **Submission unconfirmed**; **Mark as sent** changes it to **Reported by you**, which is the user's confirmation rather than confirmation from the provider. These manual actions preserve an existing confirmed direct submission. Status can be reset without removing the exception. Existing records that only tracked opening a channel remain unconfirmed. The manual reporting options do not send reports or attach samples automatically.
 
 Exceptions can be searched across all records and filtered by provider, origin, report status, file/folder type, and date added. Selection applies to the current page and clears when filters or pages change. **Remove from exceptions** makes the paths eligible for future scans; it does not delete files or immediately start a scan. Older entries with missing origin or type information are shown as Unknown.
+
+**Provider** identifies the signature publisher, independently of the scanning engine. For example, `YARA.SecuriteInfo_…` signatures belong to SecuriteInfo even when scanned by ClamAV. Known SecuriteInfo and SaneSecurity signatures use their publishers' reporting channels; only official ClamAV signatures use `clamsubmit`. Unidentified third-party signatures remain Unknown rather than being attributed to ClamAV.
 
 ### Startup and interface diagnostics
 

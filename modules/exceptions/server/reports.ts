@@ -1,9 +1,14 @@
 import { englishText } from "../../../shared/localization/runtime";
 import path from "path";
+import { virusTotalReportUrl } from "../../../addons/virustotal/shared/finding";
+import { getSignatureProvider } from "../../../shared/signatureProviders";
 export function getFalsePositiveProvider(report: any) {
-    const threatName = String(report?.threatName || "");
-    const engine = String(report?.engine || "");
-    if (/^yara:/i.test(threatName) || engine.toLowerCase() === "yara") {
+    const provider = getSignatureProvider(report);
+    if (provider === "VirusTotal") {
+        return { id: "virustotal", name: "VirusTotal", method: "report",
+            url: virusTotalReportUrl(report?.sha256) };
+    }
+    if (provider === "YARA Forge") {
         return {
             id: "yara-forge",
             name: "YARA Forge",
@@ -11,7 +16,7 @@ export function getFalsePositiveProvider(report: any) {
             url: "https://github.com/YARAHQ/yara-forge/issues/new"
         };
     }
-    if (/securiteinfo\.com(?:[._-]|$)|^securiteinfo[._-]/i.test(threatName)) {
+    if (provider === "SecuriteInfo") {
         return {
             id: "securiteinfo",
             name: "SecuriteInfo",
@@ -20,7 +25,7 @@ export function getFalsePositiveProvider(report: any) {
             url: "https://www.securiteinfo.com/services-cybersecurite/contacter-securiteinfo.shtml"
         };
     }
-    if (/^sanesecurity[._-]/i.test(threatName)) {
+    if (provider === "SaneSecurity") {
         return {
             id: "sanesecurity",
             name: "SaneSecurity",
@@ -29,6 +34,7 @@ export function getFalsePositiveProvider(report: any) {
             url: "https://sanesecurity.com/support/false-positives/"
         };
     }
+    if (provider === "Unknown") return { id: "unknown", name: "Unknown", method: "none", url: "" };
     return {
         id: "clamav",
         name: englishText("backend.exceptions.clamav_cisco_talos"),
@@ -40,6 +46,8 @@ export function falsePositiveProviderFolderName(provider: any) {
     const id = String(provider?.id || "unknown");
     if (id === "clamav")
         return "ClamAV";
+    if (id === "virustotal")
+        return "VirusTotal";
     if (id === "securiteinfo")
         return "SecuriteInfo";
     if (id === "sanesecurity")
@@ -123,6 +131,9 @@ export function buildFalsePositiveProviderReport(provider: any, items: any[], op
     lines.push("## Submission guidance");
     if (provider.id === "clamav") {
         lines.push("Submit false positives through the ClamAV/Cisco Talos false-positive flow. Include the exact detection name, hashes, and sample only if you are comfortable sharing it.", "ClamAV states submitted files are retained, so review samples before sending.");
+    }
+    else if (provider.id === "virustotal") {
+        lines.push("Open the file's VirusTotal report to review the finding.");
     }
     else if (provider.id === "securiteinfo") {
         lines.push("Use SecuriteInfo's contact channel for false positives. Include the SecuriteInfo signature name, hashes, and a sample or SHA-256 when appropriate.");

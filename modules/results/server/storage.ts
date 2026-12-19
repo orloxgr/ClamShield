@@ -12,6 +12,7 @@ import { cleanupDuplicateScanResults, cleanupDuplicateScanResultsForPath, insert
 import { randomBytes } from "crypto";
 import { existsSync } from "fs";
 import path from "path";
+import { getSignatureProvider, signatureProviderSql } from "../../../shared/signatureProviders";
 export function scanResultSelectSql() {
     return `SELECT id, timestamp, original_path, threat_name, engine, source, scan_type, target,
                    yara_ruleset, md5, sha1, sha256, virus_total_checks,
@@ -22,33 +23,11 @@ export function scanResultSelectSql() {
             FROM scan_results`;
 }
 export function getScanResultFindingSource(result: any) {
-    const threatName = String(result?.threatName || result?.threat_name || "");
-    const engine = String(result?.engine || "");
-    if (engine.toLowerCase() === "virustotal")
-        return "VirusTotal";
-    if (/^yara:/i.test(threatName) || engine.toLowerCase() === "yara")
-        return "YARA";
-    if (/securiteinfo\.com(?:[._-]|$)/i.test(threatName) || /^securiteinfo[._-]/i.test(threatName))
-        return "SecuriteInfo";
-    if (/^sanesecurity[._-]/i.test(threatName))
-        return "SaneSecurity";
-    return "ClamAV";
+    const provider = getSignatureProvider(result);
+    return provider === "YARA Forge" ? "YARA" : provider;
 }
 export function scanResultFindingSourceSql() {
-    return `
-        CASE
-            WHEN LOWER(COALESCE(engine, '')) = 'virustotal' THEN 'VirusTotal'
-            WHEN LOWER(COALESCE(engine, '')) = 'yara' OR LOWER(COALESCE(threat_name, '')) LIKE 'yara:%' THEN 'YARA'
-            WHEN INSTR(LOWER(COALESCE(threat_name, '')), 'securiteinfo.com') > 0
-                 OR LOWER(COALESCE(threat_name, '')) LIKE 'securiteinfo.%'
-                 OR LOWER(COALESCE(threat_name, '')) LIKE 'securiteinfo_%'
-                 OR LOWER(COALESCE(threat_name, '')) LIKE 'securiteinfo-%' THEN 'SecuriteInfo'
-            WHEN LOWER(COALESCE(threat_name, '')) LIKE 'sanesecurity.%'
-                 OR LOWER(COALESCE(threat_name, '')) LIKE 'sanesecurity_%'
-                 OR LOWER(COALESCE(threat_name, '')) LIKE 'sanesecurity-%' THEN 'SaneSecurity'
-            ELSE 'ClamAV'
-        END
-    `;
+    return signatureProviderSql("engine", "threat_name", "YARA");
 }
 export function mapScanResultRow(row: any) {
     const payload = asRecord(parseAppStateJson(row.payload, {}));

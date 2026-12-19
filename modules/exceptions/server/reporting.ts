@@ -1,9 +1,10 @@
 import { englishText } from "../../../shared/localization/runtime";
-export type ReportStatus = "not_reported" | "unconfirmed" | "sent" | "not_applicable";
+import { signatureProviderSql } from "../../../shared/signatureProviders";
+export type ReportStatus = "not_reported" | "unconfirmed" | "sent" | "submitted" | "not_applicable";
 export function reportStatus(report: any): ReportStatus {
     if (!report)
         return "not_applicable";
-    if (["not_reported", "unconfirmed", "sent"].includes(report.reportStatus))
+    if (["not_reported", "unconfirmed", "sent", "submitted"].includes(report.reportStatus))
         return report.reportStatus;
     return report.falsePositiveOpenedAt || report.falsePositiveLastOpenedAt
         ? "unconfirmed"
@@ -13,7 +14,7 @@ export function updateReportStatus(report: any, action: string, now = Date.now()
     if (!["prepare", "sent", "reset"].includes(action))
         throw new Error(englishText("backend.exceptionReporting.ts.invalid_report_status_action"));
     const next = { ...report };
-    next.reportStatus =
+    next.reportStatus = reportStatus(report) === "submitted" && action !== "reset" ? "submitted" :
         action === "sent"
             ? "sent"
             : action === "reset"
@@ -21,10 +22,11 @@ export function updateReportStatus(report: any, action: string, now = Date.now()
                 : reportStatus(report) === "sent"
                     ? "sent"
                     : "unconfirmed";
-    if (action === "sent")
+    if (action === "sent" && next.reportStatus !== "submitted")
         next.reportSentAt = now;
     if (action === "reset") {
         delete next.reportSentAt;
+        delete next.clamSubmitSubmittedAt;
         delete next.falsePositiveOpenedAt;
         delete next.falsePositiveLastOpenedAt;
         delete next.falsePositiveChannels;
@@ -33,19 +35,14 @@ export function updateReportStatus(report: any, action: string, now = Date.now()
         next.reportPreparedAt = now;
     return next;
 }
-export const providerSql = `CASE
-    WHEN r.normalized_path IS NULL THEN 'Unknown'
-    WHEN LOWER(COALESCE(r.engine,'')) = 'yara' OR LOWER(COALESCE(r.threat_name,'')) LIKE 'yara:%' THEN 'YARA Forge'
-    WHEN INSTR(LOWER(COALESCE(r.threat_name,'')), 'securiteinfo.com') > 0 OR LOWER(COALESCE(r.threat_name,'')) GLOB 'securiteinfo[._-]*' THEN 'SecuriteInfo'
-    WHEN LOWER(COALESCE(r.threat_name,'')) GLOB 'sanesecurity[._-]*' THEN 'SaneSecurity'
-    ELSE 'ClamAV' END`;
+export const providerSql = signatureProviderSql("r.engine", "r.threat_name");
 export const originSql = `CASE WHEN e.origin <> 'unknown' THEN e.origin
     WHEN json_extract(r.payload, '$.addedFrom') IN ('scan','shield','manual') THEN json_extract(r.payload, '$.addedFrom')
     WHEN LOWER(r.source) = 'shield' THEN 'shield'
     WHEN LOWER(r.source) IN ('scan','manual','scheduled','context-menu') THEN 'scan'
     ELSE 'unknown' END`;
 export const statusSql = `CASE WHEN r.normalized_path IS NULL THEN 'not_applicable'
-    WHEN json_extract(r.payload,'$.reportStatus') IN ('not_reported','unconfirmed','sent') THEN json_extract(r.payload,'$.reportStatus')
+    WHEN json_extract(r.payload,'$.reportStatus') IN ('not_reported','unconfirmed','sent','submitted') THEN json_extract(r.payload,'$.reportStatus')
     WHEN r.false_positive_opened_at IS NOT NULL OR r.false_positive_last_opened_at IS NOT NULL THEN 'unconfirmed'
     ELSE 'not_reported' END`;
 export function exceptionQuery(options: Record<string, any>, now = new Date()) {

@@ -16,7 +16,7 @@ export function registerPostApiExceptionsReportStatus(app: any, context: Applica
                 throw new Error(englishText("backend.exceptions.no_detection_report_exists_for_this_exception"));
             const report = updateReportStatus(asRecord(parseAppStateJson(row.payload, {})), String(req.body?.action || ""));
             insertExceptionReportRow(db, key, report);
-            res.json({ success: true, reportStatus: reportStatus(report), reportSentAt: report.reportSentAt || null });
+            res.json({ success: true, report, reportStatus: reportStatus(report), reportSentAt: report.reportSentAt || null });
         }
         catch (e: any) {
             res.status(400).json({ success: false, error: e.message });

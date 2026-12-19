@@ -10,6 +10,7 @@ export const statusLabels: Record<string, string> = {
   not_reported: "Not reported",
   unconfirmed: "Submission unconfirmed",
   sent: "Reported by you",
+  submitted: "Submitted to Cisco Talos",
   not_applicable: "Not applicable",
 };
 export const originLabels: Record<string, string> = {
@@ -41,7 +42,7 @@ export async function exceptionApi(url: string, body?: any) {
     );
   });
   if (!response.ok || data.success === false)
-    throw new Error(data.error || "The operation failed.");
+    throw Object.assign(new Error(data.error || "The operation failed."), { diagnostic: data.diagnostic });
   return data;
 }
 export async function openReportUrl(url: string) {

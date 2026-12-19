@@ -9,6 +9,121 @@
     "reviewers": []
   },
   "strings": {
+    "exceptions.clamsubmit.direct_submit": {
+      "StringInEng": "Direct submit",
+      "translation": "براہ راست ارسال",
+      "maxChars": 13
+    },
+    "exceptions.clamsubmit.back_to_report": {
+      "StringInEng": "Back to report",
+      "translation": "رپورٹ پر واپس",
+      "maxChars": 14
+    },
+    "exceptions.vt_report.guidance": {
+      "StringInEng": "Open this file's VirusTotal report.",
+      "translation": "اس فائل کی VirusTotal رپورٹ کھولیں۔",
+      "maxChars": 35
+    },
+    "exceptions.vt_report.hash_missing": {
+      "StringInEng": "This record has no file hash. Scan the file again to identify the report.",
+      "translation": "اس ریکارڈ میں فائل ہیش نہیں ہے۔ رپورٹ ڈھونڈنے کے لیے فائل دوبارہ اسکین کریں۔",
+      "maxChars": 73
+    },
+    "exceptions.vt_report.open_report": {
+      "StringInEng": "Open VT report",
+      "translation": "VT رپورٹ",
+      "maxChars": 14
+    },
+    "exceptions.clamsubmit.contact_required": {
+      "StringInEng": "Enter your name and a valid email address.",
+      "translation": "اپنا نام اور درست ای میل درج کریں۔",
+      "maxChars": 42
+    },
+    "exceptions.clamsubmit.timeout": {
+      "StringInEng": "ClamAV did not confirm submission before the timeout. Check your connection and retry.",
+      "translation": "ClamAV نے وقت پر ارسال کی تصدیق نہیں کی۔ کنکشن دیکھیں اور دوبارہ کوشش کریں۔",
+      "maxChars": 86
+    },
+    "exceptions.clamsubmit.failed": {
+      "StringInEng": "ClamAV did not confirm submission. Please try again later.",
+      "translation": "ClamAV نے ارسال کی تصدیق نہیں کی۔ بعد میں کوشش کریں۔",
+      "maxChars": 58
+    },
+    "exceptions.clamsubmit.tool_unavailable": {
+      "StringInEng": "clamsubmit is unavailable. Install or update ClamAV in Updates.",
+      "translation": "clamsubmit دستیاب نہیں۔ اپ ڈیٹس میں ClamAV انسٹال یا اپ ڈیٹ کریں۔",
+      "maxChars": 63
+    },
+    "exceptions.clamsubmit.blocked": {
+      "StringInEng": "The ClamAV website blocked clamsubmit. Submission was not confirmed. Try again later.",
+      "translation": "ClamAV ویب سائٹ نے clamsubmit کو روک دیا۔ ارسال کی تصدیق نہیں ہوئی۔ بعد میں کوشش کریں۔",
+      "maxChars": 85
+    },
+    "exceptions.clamsubmit.missing_report": {
+      "StringInEng": "This exception no longer has a detection report. Scan the file again.",
+      "translation": "اس استثنا کی شناختی رپورٹ اب موجود نہیں۔ فائل دوبارہ اسکین کریں۔",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.official_only": {
+      "StringInEng": "clamsubmit accepts official ClamAV findings only. Report this signature to its provider.",
+      "translation": "clamsubmit صرف سرکاری ClamAV شناخت قبول کرتا ہے۔ دستخط فراہم کنندہ کو اطلاع دیں۔",
+      "maxChars": 88
+    },
+    "exceptions.clamsubmit.hash_unavailable": {
+      "StringInEng": "The detection has no file hash. Scan the file again before reporting.",
+      "translation": "شناخت میں فائل ہیش نہیں ہے۔ اطلاع سے پہلے فائل دوبارہ اسکین کریں۔",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.file_unavailable": {
+      "StringInEng": "The detected file is unavailable. Restore access to it and retry.",
+      "translation": "فائل دستیاب نہیں۔ رسائی بحال کرکے دوبارہ کوشش کریں۔",
+      "maxChars": 65
+    },
+    "exceptions.clamsubmit.file_changed": {
+      "StringInEng": "The file has changed since detection. Scan it again before reporting.",
+      "translation": "شناخت کے بعد فائل بدل گئی ہے۔ اطلاع سے پہلے دوبارہ اسکین کریں۔",
+      "maxChars": 69
+    },
+    "exceptions.clamsubmit.status_save_failed": {
+      "StringInEng": "The report was submitted, but its local status could not be saved.",
+      "translation": "رپورٹ بھیج دی گئی مگر مقامی حالت محفوظ نہیں ہوئی۔",
+      "maxChars": 66
+    },
+    "exceptions.clamsubmit.contact_load_failed": {
+      "StringInEng": "Could not load contact details. Retry.",
+      "translation": "رابطے کی تفصیل لوڈ نہیں ہوئی۔ دوبارہ کوشش کریں۔",
+      "maxChars": 38
+    },
+    "exceptions.clamsubmit.sending": {
+      "StringInEng": "Submitting to Cisco Talos…",
+      "translation": "Cisco Talos کو بھیجا جا رہا ہے…",
+      "maxChars": 26
+    },
+    "exceptions.clamsubmit.success": {
+      "StringInEng": "Report submitted to Cisco Talos.",
+      "translation": "رپورٹ Cisco Talos کو بھیج دی گئی۔",
+      "maxChars": 32
+    },
+    "exceptions.clamsubmit.name": {
+      "StringInEng": "Name",
+      "translation": "نام",
+      "maxChars": 4
+    },
+    "exceptions.clamsubmit.email": {
+      "StringInEng": "Email",
+      "translation": "ای میل",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.retry": {
+      "StringInEng": "Retry",
+      "translation": "دوبارہ کوشش",
+      "maxChars": 5
+    },
+    "exceptions.clamsubmit.submitted": {
+      "StringInEng": "Submitted to Cisco Talos",
+      "translation": "Cisco Talos کو بھیج دیا گیا",
+      "maxChars": 24
+    },
     "backend.bootstrap.ts.a_requested_interface_resource_was_not_found": {
       "StringInEng": "A requested interface resource was not found.",
       "translation": "درخواست کردہ انٹرفیس وسیلہ نہیں ملا۔",

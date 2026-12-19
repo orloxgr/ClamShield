@@ -36,3 +36,6 @@ runs:
     - name: Defender service controls interface
       shell: pwsh
       run: npm run test:defender-services-ui
+    - name: ClamAV false-positive submission interface
+      shell: pwsh
+      run: npm run test:clamsubmit-ui

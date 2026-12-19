@@ -2864,7 +2864,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-tar 8.1.9
+tar 8.1.10
 node_modules/tar
 Declared license: BlueOak-1.0.0
 

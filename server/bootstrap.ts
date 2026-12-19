@@ -12,7 +12,7 @@ import { registerGetApiClamavEngineUpdate, registerPostApiClamavEngineUpdateInst
 import { registerGetApiYaraEngineUpdate, registerPostApiUpdateYara, registerPostApiYaraEngineUpdateInstall, registerPostApiYaraEngineUpdateRemind, registerPostApiYaraEngineUpdateSkip } from "../engines/yara/server/routes";
 import { registerGetAlertHtml, registerGetApiEvents, registerGetApiReady, registerGetApiStatus, registerGetResultsReminderHtml, registerPostApiClientLog, registerPostApiInstallEngine, registerPostApiOpenWindowsSecurity } from "../modules/dashboard/server/routes";
 import { registerGetApiDnsProtectionStatus, registerPostApiDnsProtectionApply, registerPostApiDnsProtectionRestore } from "../modules/dns-protection/server/routes";
-import { registerGetApiExceptions, registerGetApiExceptionsReporting, registerPostApiContextMenuExceptions, registerPostApiExceptions, registerPostApiExceptionsAdd, registerPostApiExceptionsDeleteSelected, registerPostApiExceptionsExportFalsePositives, registerPostApiExceptionsReportFalsePositive, registerPostApiExceptionsReportStatus, registerPostApiQuarantineFileNameRestoreException, registerPostApiQuarantineRestoreSelectedException } from "../modules/exceptions/server/routes";
+import { registerClamSubmitRoutes, registerGetApiExceptions, registerGetApiExceptionsReporting, registerPostApiContextMenuExceptions, registerPostApiExceptions, registerPostApiExceptionsAdd, registerPostApiExceptionsDeleteSelected, registerPostApiExceptionsExportFalsePositives, registerPostApiExceptionsReportFalsePositive, registerPostApiExceptionsReportStatus, registerPostApiQuarantineFileNameRestoreException, registerPostApiQuarantineRestoreSelectedException } from "../modules/exceptions/server/routes";
 import { registerGetApiHistory, registerPostApiHistoryDeleteSelected } from "../modules/history/server/routes";
 import { registerGetApiScanFailedFiles, registerGetApiScanJobId, registerGetApiScanJobIdEvents, registerGetApiScanResumable, registerGetScanSummaryHtml, registerPostApiScan, registerPostApiScanJobIdCancel, registerPostApiScanJobIdDiscard, registerPostApiScanLegacy } from "../modules/on-demand/server/routes";
 import { ScanSessionStore } from "../modules/on-demand/server/sessions";
@@ -428,6 +428,7 @@ export async function startServer() {
     registerPostApiExceptionsDeleteSelected(app, context);
     registerPostApiExceptionsExportFalsePositives(app, context);
     registerPostApiExceptionsReportFalsePositive(app, context);
+    registerClamSubmitRoutes(app, context);
     registerPostApiExceptionsReportStatus(app, context);
     registerPostApiExceptions(app, context);
     registerGetApiQuarantine(app, context);

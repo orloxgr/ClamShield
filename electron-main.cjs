@@ -18,6 +18,7 @@ const { clipboard } = require('electron');
 const { sanitize, createDiagnostic, errorHtml } = require('./public/desktop-diagnostics.cjs');
 const windowDiagnostics = new WeakMap();
 const { notificationLayout } = require('./public/notification-layout.cjs');
+require('./public/desktop-context-menu.cjs').installContextMenus(app);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 let mainWindow;
 let serverProcess;
@@ -1661,21 +1662,6 @@ function createWindow(port, startHidden = false) {
         window.once('closed', finish);
     });
     attachWindowLogging(mainWindow, englishText("desktop.electron_main.main_window"));
-    mainWindow.webContents.on('context-menu', (_event, params) => {
-        if (!params.isEditable)
-            return;
-        const flags = params.editFlags;
-        Menu.buildFromTemplate([
-            { role: 'undo', enabled: flags.canUndo },
-            { role: 'redo', enabled: flags.canRedo },
-            { type: 'separator' },
-            { role: 'cut', enabled: flags.canCut },
-            { role: 'copy', enabled: flags.canCopy },
-            { role: 'paste', enabled: flags.canPaste },
-            { type: 'separator' },
-            { role: 'selectAll', enabled: flags.canSelectAll }
-        ]).popup({ window });
-    });
     mainWindow.webContents.setWindowOpenHandler(({ url }) => {
         if (/^(https?:\/\/|mailto:)/i.test(url)) {
             shell.openExternal(url).catch(error => console.warn(englishText("desktop.electron_main.failed_to_open_external_link"), error.message));

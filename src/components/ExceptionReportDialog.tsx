@@ -1,13 +1,15 @@
 import { t, localizeText, useLanguage } from "../lib/i18n";
 import { useEffect, useState } from "react";
 import Modal from "./Modal";
+import ClamSubmitDialog from "./ClamSubmitDialog";
+import VirusTotalExceptionReportDialog from "./VirusTotalExceptionReportDialog";
 import { exceptionApi, type ExceptionItem, itemStatus, originLabels, openReportUrl, statusLabels, } from "../lib/exceptionReporting";
 import { formatSystemDateTime } from "../lib/dateFormat";
 export function ReportStatusBadge({ status }: {
     status: string;
 }) {
     useLanguage();
-    return (<span className={`inline-block rounded-full border px-2 py-1 text-xs ${status === "sent" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : status === "unconfirmed" ? "border-amber-500/30 bg-amber-500/10 text-amber-200" : "border-slate-700 bg-slate-800 text-slate-300"}`}>
+    return (<span className={`inline-block rounded-full border px-2 py-1 text-xs ${status === "sent" || status === "submitted" ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200" : status === "unconfirmed" ? "border-amber-500/30 bg-amber-500/10 text-amber-200" : "border-slate-700 bg-slate-800 text-slate-300"}`}>
       {localizeText(statusLabels[status])}
     </span>);
 }
@@ -21,6 +23,7 @@ export default function ExceptionReportDialog({ item, detailsOnly = false, onClo
     const [preview, setPreview] = useState<any>(null), [subject, setSubject] = useState(""), [body, setBody] = useState("");
     const [status, setStatus] = useState(itemStatus(item)), [sentAt, setSentAt] = useState(item.report?.reportSentAt);
     const [notice, setNotice] = useState(""), [error, setError] = useState(false), [busy, setBusy] = useState(false);
+    const [directSubmit, setDirectSubmit] = useState(false);
     useEffect(() => {
         if (detailsOnly || !item.report)
             return;
@@ -43,18 +46,18 @@ export default function ExceptionReportDialog({ item, detailsOnly = false, onClo
             cancelled = true;
         };
     }, [item.path, detailsOnly]);
+    const applyReport = (path: string, report: any) => {
+        setPreview((current: any) => current ? { ...current, report } : current);
+        setStatus(report.reportStatus);
+        setSentAt(report.reportSentAt);
+        onUpdate(path, report);
+    };
     const update = async (action: string) => {
         const data = await exceptionApi("/api/exceptions/report-status", {
             path: item.path,
             action,
         });
-        setStatus(data.reportStatus);
-        setSentAt(data.reportSentAt);
-        onUpdate(item.path, {
-            ...item.report,
-            reportStatus: data.reportStatus,
-            reportSentAt: data.reportSentAt,
-        });
+        applyReport(item.path, data.report);
     };
     const run = async (operation: () => Promise<void>) => {
         setBusy(true);
@@ -107,10 +110,14 @@ export default function ExceptionReportDialog({ item, detailsOnly = false, onClo
     });
     const report = preview?.report || item.report;
     const button = "rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm hover:bg-slate-700 disabled:opacity-40";
+    if (!detailsOnly && preview?.provider.id === "virustotal")
+        return <VirusTotalExceptionReportDialog key={item.path} item={item} report={report} onClose={onClose}/>;
+    if (!detailsOnly && directSubmit && preview?.provider.id === "clamav")
+        return <ClamSubmitDialog key={item.path} item={item} report={report} onClose={onClose} onBack={() => setDirectSubmit(false)} onUpdate={applyReport}/>;
     return (<Modal title={detailsOnly ? t("common.exception_report_dialog.exception_details") : t("exceptions.report_false_positive")} onClose={onClose} busy={busy}>
       <div className="border-b border-slate-800 px-6 py-3" aria-live="polite">
         <ReportStatusBadge status={status}/>
-        {localizeText(sentAt && status === "sent" && (<span className="ml-2 text-xs text-slate-400">
+        {localizeText(sentAt && (status === "sent" || status === "submitted") && (<span className="ml-2 text-xs text-slate-400">
             {localizeText(formatSystemDateTime(sentAt))}
           </span>))}
         {localizeText(status === "unconfirmed" && (<p className="mt-2 text-sm text-amber-200">{t("common.exception_report_dialog.clamshield_cannot_verify_submission_complete_the_report_with_the")}</p>))}
@@ -174,13 +181,13 @@ export default function ExceptionReportDialog({ item, detailsOnly = false, onClo
               <textarea id="report-body" rows={9} value={body} onChange={(e) => setBody(e.target.value)} className="mt-1 w-full rounded border border-slate-700 bg-slate-900 p-3 text-sm"/>
               <button className={button} disabled={busy} onClick={() => copy(body, "Report details", true)}>{t("common.exception_report_dialog.copy_report_details")}</button>
             </div>
-            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">{t("common.exception_report_dialog.no_file_has_been_sent_or_attached_by_clamshield")}{localizeText(" ")}
+            {preview.provider.id !== "clamav" && <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">{t("common.exception_report_dialog.no_file_has_been_sent_or_attached_by_clamshield")}{localizeText(" ")}
               {localizeText(preview.requiresSample
                 ? "Attach or upload the sample yourself only if you agree to share it. "
                 : "")}
               {localizeText(preview.provider.id === "securiteinfo"
                 ? "If sharing a sample, use a password-protected ZIP with password infectedsecuriteinfo. "
-                : "")}{t("common.exception_report_dialog.follow_the_provider_s_submission_instructions")}</p>
+                : "")}{t("common.exception_report_dialog.follow_the_provider_s_submission_instructions")}</p>}
             <div className="flex flex-wrap gap-2">
               <button className={button} disabled={busy} onClick={() => open("default")}>
                 {localizeText(preview.provider.method === "email"
@@ -189,6 +196,11 @@ export default function ExceptionReportDialog({ item, detailsOnly = false, onClo
                     ? "Open GitHub issue"
                     : "Open report form")}
               </button>
+              {preview.provider.id === "clamav" && <button className={`${button} text-emerald-200`} disabled={busy} onClick={() => {
+                setNotice("");
+                setError(false);
+                setDirectSubmit(true);
+              }}>{t("exceptions.clamsubmit.direct_submit")}</button>}
               {localizeText(preview.provider.method === "email" && (<>
                   <button className={button} disabled={busy} onClick={() => open("gmail")}>{t("common.exception_report_dialog.gmail")}</button>
                   <button className={button} disabled={busy} onClick={() => open("outlook")}>{t("common.exception_report_dialog.outlook")}</button>
