@@ -167,7 +167,7 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4"
+    "vite": "^8.4.5"
   },
   "engines": {
     "node": ">=26.15.1"
