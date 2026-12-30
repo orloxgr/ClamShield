@@ -156,7 +156,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-axios 1.22.0
+axios 1.23.0
 node_modules/axios
 Declared license: MIT
 
@@ -1691,7 +1691,7 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
-lucide-react 1.94.0
+lucide-react 1.97.0
 node_modules/lucide-react
 Declared license: ISC
 
@@ -2864,7 +2864,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ==============================================================================
-tar 8.1.10
+tar 8.2.3
 node_modules/tar
 Declared license: BlueOak-1.0.0
 

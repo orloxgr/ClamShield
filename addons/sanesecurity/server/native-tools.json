@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-18",
+  "reviewedAt": "2026-12-31",
   "packages": [
     {
       "name": "gcc-libs",
@@ -36,10 +36,10 @@
     },
     {
       "name": "libintl",
-      "version": "0.22.5-1",
+      "version": "0.22.5-2",
       "source": "https://packages.msys2.org/packages/libintl",
-      "url": "https://repo.msys2.org/msys/x86_64/libintl-0.22.5-1-x86_64.pkg.tar.zst",
-      "sha256": "336d66b9d95cf9c1804958f8e260762a3e83bf158ed5981f783bc772a31073cf",
+      "url": "https://repo.msys2.org/msys/x86_64/libintl-0.22.5-2-x86_64.pkg.tar.zst",
+      "sha256": "714ba1edb668be7d6f9b045135536a8a01c273b4fe021367fe041013057e23a0",
       "family": "msys",
       "dependencies": [
         "gcc-libs",
@@ -48,10 +48,10 @@
     },
     {
       "name": "liblz4",
-      "version": "1.11.1-1",
+      "version": "1.12.0-1",
       "source": "https://packages.msys2.org/packages/liblz4",
-      "url": "https://repo.msys2.org/msys/x86_64/liblz4-1.11.1-1-x86_64.pkg.tar.zst",
-      "sha256": "b35db1392281429746698daaee05934d3eaa437a585f723b1723bca409189742",
+      "url": "https://repo.msys2.org/msys/x86_64/liblz4-1.12.0-1-x86_64.pkg.tar.zst",
+      "sha256": "eee41c062a7c99ae29f3c5e374918ce4e1b4162e27d8b715efe05fabea634304",
       "family": "msys",
       "dependencies": [
         "gcc-libs"
@@ -110,10 +110,10 @@
     },
     {
       "name": "mingw-w64-ucrt-x86_64-cc-libs",
-      "version": "16.2.0-7",
+      "version": "16.2.0-9",
       "source": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-cc-libs",
-      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst",
-      "sha256": "bf7dea230d49527d4634cb959a9e500b0f15f44e8ccfc690b99cba2299f17797",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "33b6ed4c8a3a43b89c63f41d6f0c03d5443f83d95a9259ea01eaa8478faba2b2",
       "family": "archive",
       "dependencies": [
         "mingw-w64-ucrt-x86_64-libgcc",
@@ -122,10 +122,10 @@
     },
     {
       "name": "mingw-w64-ucrt-x86_64-libgcc",
-      "version": "16.2.0-7",
+      "version": "16.2.0-9",
       "source": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-libgcc",
-      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
-      "sha256": "bc0ae31c582e0847964b4c8c4b55bb2404a9b7ddce7ebf0b176b6693b76e0c62",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "26166b44c58f27b1425f58ef7d774dde170716cf1b2e4efd37e827a96e6fe8c7",
       "family": "archive",
       "dependencies": [
         "mingw-w64-ucrt-x86_64-libwinpthread"
@@ -133,10 +133,10 @@
     },
     {
       "name": "mingw-w64-ucrt-x86_64-libstdc++",
-      "version": "16.2.0-7",
+      "version": "16.2.0-9",
       "source": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-libstdc++",
-      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc%2B%2B-16.2.0-7-any.pkg.tar.zst",
-      "sha256": "4dd4b216b0e92ffa160127dd50620372609e98cb219ff1c5dcb9b3fbfe153253",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc%2B%2B-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "a5f84e7ef4c3509d92ece3600c8bea4330a4d49ca85050391e51d24205c21005",
       "family": "archive",
       "dependencies": [
         "mingw-w64-ucrt-x86_64-libgcc",
@@ -146,10 +146,10 @@
     },
     {
       "name": "mingw-w64-ucrt-x86_64-libwinpthread",
-      "version": "14.0.0.r777.g38da246f8-2",
+      "version": "14.0.0.r861.g1ab7bf398-1",
       "source": "https://packages.msys2.org/packages/mingw-w64-ucrt-x86_64-libwinpthread",
-      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst",
-      "sha256": "521ff237e112e56378d0a29457e88dabdccc1d8d1718d26cd813ab22e25ea875",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r861.g1ab7bf398-1-any.pkg.tar.zst",
+      "sha256": "4524960985a67245d4c7d2c6f4014e1bf329261edd8a254b7718360c5c779ded",
       "family": "archive",
       "dependencies": []
     },
@@ -164,10 +164,10 @@
     },
     {
       "name": "msys2-runtime",
-      "version": "3.6.12-1",
+      "version": "3.6.12-2",
       "source": "https://packages.msys2.org/packages/msys2-runtime",
-      "url": "https://repo.msys2.org/msys/x86_64/msys2-runtime-3.6.12-1-x86_64.pkg.tar.zst",
-      "sha256": "c0dbaa624e29be6d08cf5c65609dca6c749431109e4572bf446a3ca9b4c4fd7c",
+      "url": "https://repo.msys2.org/msys/x86_64/msys2-runtime-3.6.12-2-x86_64.pkg.tar.zst",
+      "sha256": "bbe497cebaf85a584536540ceeec61fb54d10658ce1e532c746cfc464479b735",
       "family": "msys",
       "dependencies": []
     },
@@ -185,10 +185,10 @@
     },
     {
       "name": "rsync",
-      "version": "3.5.2-2",
+      "version": "3.5.3-1",
       "source": "https://packages.msys2.org/packages/rsync",
-      "url": "https://repo.msys2.org/msys/x86_64/rsync-3.5.2-2-x86_64.pkg.tar.zst",
-      "sha256": "e27c183d8af0ed250dc7502ba3b4aebe5c32086c4252fe4f16a4cff328c8e803",
+      "url": "https://repo.msys2.org/msys/x86_64/rsync-3.5.3-1-x86_64.pkg.tar.zst",
+      "sha256": "584a0d438d0315bdfd84a68adee8688289b6caf48c1b05a647509c68839a4b2c",
       "family": "msys",
       "dependencies": [
         "libiconv",
